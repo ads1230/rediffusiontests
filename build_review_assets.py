@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the App Review test playlist and its matching XMLTV guide.
+"""Builds the App Review test playlist, its matching XMLTV guide and a VOD playlist.
 
 Streams are Apple's public HLS examples, BBC R&D's public test card simulcast
 and Blender Foundation open movies (CC BY 3.0) from their publishers' test
 CDNs — no broadcaster channels, nothing copyrighted beyond the open licences
-(policy 2026-11-06). None of them has public listings, so the guide is made of
-"Test <genre>" slots that cycle through every genre colour the app draws; the
-epg.pw path stays in the code for any channel given an (epg country, epg
+(policy 2026-11-06). None of them has public listings, so the guide is filled
+from catalogue.json: 28 invented series and 16 invented films, each with its
+own artwork in art/. review-library.m3u offers the same 44 titles on demand.
+The epg.pw path stays in the code for any channel given an (epg country, epg
 channel id) source.
 
 Run it from a cron job on the host that serves the files so dead streams are
@@ -15,7 +16,10 @@ dropped promptly.
     python3 build_review_assets.py [--out DIR] [--days 2] [--cache DIR]
 """
 import argparse
+import collections
 import datetime as dt
+import itertools
+import json
 import os
 import re
 import sys
@@ -39,13 +43,16 @@ USER_AGENT = "Mozilla/5.0 (reDiffusion review-assets builder)"
 # The generator re-verifies master → variant → segment on every run and drops
 # anything that no longer plays (see stream_is_alive).
 # Logos: PNG renders from Wikimedia Commons (the app does not draw SVG), resolved
-# through the Commons API so the hashed paths are real. They double as the
-# programme image: every <programme> carries <icon src=logo> because these
-# channels have no per-programme artwork.
+# through the Commons API so the hashed paths are real. Programmes carry their own
+# picture (see LINEUPS); the logo stands in only on the epg.pw and fallback paths.
 COMMONS = "https://upload.wikimedia.org/wikipedia/commons/"
 COLOR_BARS_LOGO = COMMONS + "thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png"
 BBB_LOGO = COMMONS + "thumb/c/c5/Big_buck_bunny_poster_big.jpg/960px-Big_buck_bunny_poster_big.jpg"
 TOS_LOGO = COMMONS + "thumb/7/70/Tos-poster.png/960px-Tos-poster.png"
+# Landscape film frames for the guide: Apple TV draws no hero picture from a portrait poster.
+BBB_STILL = COMMONS + "5/5f/BBB-Bunny.png"
+TOS_STILL = COMMONS + "thumb/4/4b/Tears_of_Steel_frame_08_4a.jpg/1280px-Tears_of_Steel_frame_08_4a.jpg"
+TOS_STILL_2 = COMMONS + "thumb/1/18/Tears_of_Steel_frame_01_2a.jpg/1280px-Tears_of_Steel_frame_01_2a.jpg"
 APPLE_EXAMPLES = "https://devstreaming-cdn.apple.com/videos/streaming/examples/"
 BBC_RD_TESTCARD = "https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/"
 CHANNELS = [
@@ -82,13 +89,9 @@ CHANNELS = [
      "Blender", TOS_LOGO, None),
 ]
 
-# Schedule for channels without public listings. Every test channel cycles
-# through the same "Test <genre>" slots so the guide shows all seven of the
-# app's genre colours (news, sport, drama/movies, kids, documentary,
-# entertainment/comedy, music); varied lengths and a per-channel start offset
-# keep the grid from lining up into identical columns. Entries are
-# (title, minutes, [XMLTV categories]) — the categories are what the app's
-# classifier keys on (EPGModels.keywordsByGenre).
+# Fallback blocks that pad an epg.pw channel once its public listings run out.
+# Entries are (title, minutes, [XMLTV categories]) — the categories are what the
+# app's classifier keys on (EPGModels.keywordsByGenre).
 TEST_SLOTS = [
     ("Test News", 30, ["News"]),
     ("Test Comedy", 30, ["Comedy", "Entertainment"]),
@@ -105,12 +108,59 @@ TEST_SLOTS = [
 # vod…): LiveTVM3UParser.isVODEntry files such entries under VOD, and they
 # then never become live channels for the guide to match ("Open Movies" did
 # exactly that on 2026-11-06).
-# Per-channel overrides keep the content channels honest about what plays.
-SYNTHETIC = {
-    "mux.bbb": [("Big Buck Bunny", 60, ["Animation", "Children"]), ("Test Comedy", 30, ["Comedy"])],
-    "mux.tos": [("Tears of Steel", 60, ["Sci-Fi", "Movie"]), ("Test Drama", 30, ["Drama"])],
-    "unified.tos": [("Tears of Steel", 60, ["Sci-Fi", "Movie"]), ("Test Documentary", 30, ["Documentary"])],
+
+# What each channel shows, in order, then round again. A string is a catalogue id:
+# a series airs its next episode each time its turn comes. A tuple is a fixed slot
+# (title, minutes, [categories], description, picture: a URL or a name in art/stills).
+# Each row mixes genres and lengths so the grid shows every genre colour and its
+# columns don't line up. The catalogue has no news or music, hence the two test
+# slots; Motor Mayhem carries the sport colour. The open-movie channels keep
+# listing the film that really plays.
+CATALOGUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue.json")
+TEST_NOTE = "The stream is a test loop; this title only exercises the guide."
+NEWS = ("Test News", 15, ["News"], TEST_NOTE, "test-news")
+MUSIC = ("Test Music", 30, ["Music"], TEST_NOTE, "test-music")
+BBB = ("Big Buck Bunny", 60, ["Animation", "Children"],
+       "A gentle giant of a rabbit turns the tables on three bullying rodents. Open movie by the "
+       "Blender Foundation (CC BY 3.0), and what this channel really plays.", BBB_STILL)
+TOS = ("Tears of Steel", 60, ["Sci-Fi", "Movie"],
+       "Years after a break-up on a bridge, a crew in Amsterdam restages it to stop a robot uprising. "
+       "Open movie by the Blender Foundation (CC BY 3.0), and what this channel really plays.", TOS_STILL)
+LINEUPS = {
+    "apple.bipbop": ["001", "012", "019", "028", "004", "023", NEWS],
+    "bbc.rd.testcard": ["009", "008", "021", "005", "016", MUSIC],
+    "bbc.rd.testcard.hevc": ["011", "003", "024", "007", "025", NEWS],
+    "apple.bipbop.fmp4": ["015", "013", "026", "020", "027", MUSIC],
+    "apple.bipbop.16x9": ["F003", "F002", "F008", "F005", "F007", "F016", "F006"],
+    "apple.bipbop.4x3": ["022", "010", "014", "018", "017", NEWS],
+    "mux.bbb": [BBB, "006", "002"],
+    "mux.tos": [TOS, "F013", "F015", "F014"],
+    "unified.tos": ["F004", "F011", TOS[:4] + (TOS_STILL_2,), "F010", "F012", "F009", "F001"],
 }
+# Slots are counted from this fixed moment, so what airs when depends only on the
+# line-up and the clock: tomorrow's rebuild agrees with the guide already on a device.
+SCHEDULE_EPOCH = dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc)
+# Closes every invented listing. The catalogue asks for Buried Britain to be shown
+# as fictional archaeology, and nobody should take the test stream for a fault.
+FICTION_NOTE = "Fictional programme. This channel plays a test stream."
+
+# GitHub Pages, not raw.githubusercontent.com: raw is rate limited per IP address and
+# starts answering 429 when a guide pulls a few dozen pictures through it.
+ART_URL = "https://ads1230.github.io/rediffusiontests/art/"
+
+# review-library.m3u. The app files an .m3u8 entry with a tvg-id under VOD only when its
+# duration is positive (LiveTVM3UParser.isVODEntry), and it has no season grouping for
+# playlists, so a series is one title here rather than a wall of identical posters.
+# Shelves are tagged [EN] because the app's default Library language is English and it
+# otherwise reads "Cold Turkey" as Turkish; the tag is not shown in the app.
+# Same content policy as the channels: lighter titles play Big Buck Bunny, the rest
+# Tears of Steel, and the Unified copy (stream details burnt into the picture) stands
+# in only when neither answers. (stream URL, seconds)
+VOD_BBB = ("https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", 635)
+VOD_TOS = ("https://test-streams.mux.dev/tos_ismc/main.m3u8", 734)
+VOD_TOS_SPARE = ("https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/"
+                 "tears-of-steel.ism/.m3u8", 734)
+LIGHT_CATEGORIES = {"Children", "Comedy", "Sitcom", "Entertainment"}
 
 
 def stream_is_alive(url, timeout=20):
@@ -270,6 +320,70 @@ def synthetic_programmes(new_id, blocks, days, start=None, icon_url=None, group=
     return out
 
 
+def load_catalogue():
+    """catalogue.json keyed by the short id the line-ups use ("001", "F013")."""
+    with open(CATALOGUE, encoding="utf-8") as f:
+        return {show["id"].split("-")[0]: show for show in json.load(f)}
+
+
+def catalogue_programmes(tvg_id, lineup, catalogue, days, art_url):
+    """The channel's line-up as programme elements, from six hours ago to `days` ahead."""
+    hour = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
+    window_start, window_end = hour - dt.timedelta(hours=6), hour + dt.timedelta(days=days)
+    out = []
+    aired = collections.Counter()
+    start = SCHEDULE_EPOCH
+    for slot in itertools.cycle(lineup):
+        if start >= window_end:
+            return out
+        episode = {}
+        if isinstance(slot, str):
+            show = catalogue[slot]
+            if show.get("episodes"):
+                episode = show["episodes"][aired[slot] % len(show["episodes"])]
+                aired[slot] += 1
+            title, categories = show["title"], show["categories"]
+            minutes = episode.get("minutes", show["minutes"])
+            description = f'{episode.get("summary") or show["summary"]}\n{FICTION_NOTE}'
+            picture = show["id"]
+        else:
+            title, minutes, categories, description, picture = slot
+        # Quarter-hour slots, as a schedule with breaks would have them.
+        stop = start + dt.timedelta(minutes=-(-minutes // 15) * 15)
+        if stop > window_start:
+            subtitle = f'\n    <sub-title lang="en">{sx.escape(episode["title"])}</sub-title>' if episode else ""
+            number = ""
+            if "season" in episode:
+                season, part = episode["season"], episode["episode"]
+                number = (f'\n    <episode-num system="xmltv_ns">{season - 1}.{part - 1}.</episode-num>'
+                          f'\n    <episode-num system="onscreen">S{season:02}E{part:02}</episode-num>')
+            image = picture if "://" in picture else f"{art_url}stills/{picture}.jpg"
+            out.append(
+                f'  <programme start="{start:%Y%m%d%H%M%S} +0000" stop="{stop:%Y%m%d%H%M%S} +0000" channel="{tvg_id}">\n'
+                f'    <title lang="en">{sx.escape(title)}</title>{subtitle}\n'
+                f'    <desc lang="en">{sx.escape(description)}</desc>'
+                f'{category_xml(categories)}\n    <icon src="{sx.escape(image, {chr(34): "&quot;"})}" />{number}\n'
+                f'  </programme>'
+            )
+        start = stop
+
+
+def library_lines(catalogue, playable, art_url):
+    """One on-demand entry per catalogue title, or none when no VOD stream answers."""
+    lines = []
+    for show in catalogue.values():
+        light = LIGHT_CATEGORIES & set(show["categories"])
+        order = (VOD_BBB, VOD_TOS, VOD_TOS_SPARE) if light else (VOD_TOS, VOD_BBB, VOD_TOS_SPARE)
+        stream = next((s for s in order if s[0] in playable), None)
+        if stream is None:
+            return []
+        url, seconds = stream
+        lines.append(f'#EXTINF:{seconds} tvg-id="{show["id"]}" tvg-name="{show["title"]}" '
+                     f'tvg-logo="{art_url}posters/{show["id"]}.jpg" group-title="{show["shelf"]} [EN]",{show["title"]}')
+        lines.append(url)
+    return lines
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))
@@ -277,10 +391,12 @@ def main():
     ap.add_argument("--cache", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".epg-cache"))
     ap.add_argument("--epg-url", default="review-epg.xml",
                     help="value for the playlist's x-tvg-url (use the absolute hosted URL when publishing)")
+    ap.add_argument("--art-url", default=ART_URL, help="where the art/ folder is served")
     ap.add_argument("--keep-dead", action="store_true",
                     help="publish channels even when their stream fails the end-to-end check")
     args = ap.parse_args()
 
+    catalogue = load_catalogue()
     epg_cache = {}
     channel_xml = []
     programme_xml = []
@@ -305,8 +421,11 @@ def main():
                 progs = extract_programmes(epg_cache[country], source_id, tvg_id, group=group, icon_url=logo or None)
             except Exception as exc:  # network trouble: fall back to generic blocks
                 report.append(f"{name}: epg.pw {country} unavailable ({exc}); using generic blocks")
-        if not progs:
-            progs = synthetic_programmes(tvg_id, SYNTHETIC.get(tvg_id, TEST_SLOTS), args.days,
+        if not progs and tvg_id in LINEUPS:
+            progs = catalogue_programmes(tvg_id, LINEUPS[tvg_id], catalogue, args.days, args.art_url)
+            report.append(f"{name}: {len(progs)} catalogue programmes")
+        elif not progs:
+            progs = synthetic_programmes(tvg_id, TEST_SLOTS, args.days,
                                          icon_url=logo or None, group=group, offset=index)
             report.append(f"{name}: {len(progs)} generic blocks")
         else:
@@ -328,7 +447,7 @@ def main():
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         "<!DOCTYPE tv SYSTEM \"xmltv.dtd\">\n"
         f'<tv date="{now:%Y%m%d%H%M%S} +0000" generator-info-name="reDiffusion review assets" '
-        'source-info-name="epg.pw (public XMLTV) + broadcaster streams">\n'
+        'source-info-name="Fictional TV and film catalogue">\n'
         + "\n".join(channel_xml) + "\n" + "\n".join(programme_xml) + "\n</tv>\n"
     )
     m3u_lines = [f'#EXTM3U x-tvg-url="{args.epg_url}"']
@@ -341,6 +460,13 @@ def main():
         f.write(xmltv)
     with open(os.path.join(args.out, "review-channels.m3u"), "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines) + "\n")
+    library = library_lines(catalogue, {channel[2] for channel in published}, args.art_url)
+    if library:
+        with open(os.path.join(args.out, "review-library.m3u"), "w", encoding="utf-8") as f:
+            f.write("\n".join(["#EXTM3U"] + library) + "\n")
+        report.append(f"review-library.m3u: {len(library) // 2} titles")
+    else:
+        report.append("review-library.m3u: NOT rewritten, no VOD stream answered")
     print("\n".join(report))
     print(f"wrote {os.path.join(args.out, 'review-channels.m3u')} and review-epg.xml "
           f"({len(channel_xml)} channels, {len(programme_xml)} programmes)")

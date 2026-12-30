@@ -1,40 +1,31 @@
 # App Review test assets
 
-Files a reviewer can paste into reDiffusion to see a populated guide and play
-something, without owning a tuner.
+Files a reviewer can paste into reDiffusion to see a populated guide and library and
+play something, without owning a tuner.
 
-- `review-channels.m3u` — broadcaster-published, free-to-view HLS streams (France 24
-  English, Al Jazeera English, DW English, NHK World-Japan, Bloomberg TV Europe,
-  TRT World, Arirang TV, Red Bull TV) plus two content-free VOD samples (Apple's
-  HLS example, Big Buck Bunny from Mux). Every URL is the broadcaster's own;
-  nothing comes from an aggregator.
-- `review-epg.xml` — XMLTV for exactly those channels. Listings for the news
-  channels come from the public epg.pw country guides, re-keyed to the playlist's
-  `tvg-id`s; the rest get generic hourly blocks so the grid is never blank.
-- `build_review_assets.py` — regenerates both files. Before writing, it plays each
-  stream end to end (master, variant, a segment) and drops any that fail, because a
-  master playlist can keep answering for months after a channel dies. epg.pw
-  publishes one to three days ahead, so run it daily where the files are hosted:
+- `review-channels.m3u` — nine live-style channels: Apple's public HLS example streams,
+  BBC R&D's public test card simulcast (AVC and HEVC), and two Blender Foundation open
+  movies from Mux's and Unified Streaming's public test CDNs. No broadcaster channels.
+- `review-epg.xml` — XMLTV for exactly those channels. None of this content has public
+  listings, so the guide is filled with invented programmes: episode titles, numbers,
+  descriptions, genres and a picture each. The rows cover all seven of the app's genre
+  colours, and every invented listing ends by saying it is fictional.
+- `review-library.m3u` — the same 44 titles on demand, with posters, on ten shelves.
+  Each one plays Big Buck Bunny or Tears of Steel. The app does not group a playlist's
+  episodes into seasons, so a series is a single title.
+- `catalogue.json` — the 28 series (942 episodes and two specials) and 16 films behind
+  both files. Edit it, or `LINEUPS` in the generator, to change what is on.
+- `art/stills/` — 16:9 guide pictures with no lettering, because the app crops the middle
+  out of them on iPhone and fades the left edge on Mac and Apple TV. `art/posters/` — 2:3
+  library posters. File names are the catalogue ids.
+- `build_review_assets.py` — regenerates the three playlist and guide files. Before
+  writing, it plays each stream end to end (master, variant, a segment) and drops any that
+  fail, because a master playlist can keep answering for months after a stream dies. The
+  guide covers two days, so run it daily where the files are hosted:
 
   ```sh
   python3 build_review_assets.py --out /var/www/review
   ```
-
-  Network failures fall back to generic blocks rather than an empty guide.
-
-## Hosting
-
-Upload both files to an HTTPS location you control, then put the two URLs into
-`APP_REVIEW_NOTES.md` (and App Store Connect). The playlist's `x-tvg-url` points at
-`review-epg.xml` next to it, so keep them in the same directory.
-
-## Refreshing after stream changes
-
-Broadcasters move their live URLs occasionally. The generator's own check reports
-`DROPPED, stream failed (...)` for each one; when that happens, find the
-broadcaster's current URL (the iptv-org index is a convenient place to look it up,
-but only take URLs on the broadcaster's own domain) and update `CHANNELS`. The run
-exits non-zero if fewer than five channels survive, which fails the Actions job.
 
 ## Hosted copy
 
@@ -42,6 +33,26 @@ This repository is the hosted copy. The files are served over HTTPS at:
 
 - Playlist: https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-channels.m3u
 - Guide: https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-epg.xml
+- Library: https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-library.m3u
 
-A GitHub Actions workflow (`.github/workflows/refresh-epg.yml`) rebuilds the guide
-every day and commits it when it changes.
+The pictures come from GitHub Pages (https://ads1230.github.io/rediffusiontests/art/),
+because raw.githubusercontent.com rate-limits hot-linked images. To host everything
+elsewhere, upload `art/` too and pass its address as `--art-url`.
+
+A GitHub Actions workflow (`.github/workflows/refresh-epg.yml`) rebuilds the files every
+day and commits them when they change.
+
+## Refreshing after stream changes
+
+Test CDNs retire paths occasionally. The generator's own check reports
+`DROPPED, stream failed (...)` for each one; when that happens, pick another of Apple's
+example streams (developer.apple.com/streaming/examples), BBC R&D's HLS test streams
+(rdmedia.bbc.co.uk) or another open-licence Blender movie on a publisher's test CDN, and
+update `CHANNELS` or the `VOD_` streams. The run exits non-zero if fewer than five channels
+survive, which fails the Actions job.
+
+## Credits
+
+Big Buck Bunny: (c) copyright Blender Foundation | www.bigbuckbunny.org. Tears of Steel:
+(CC) Blender Foundation | mango.blender.org. Both CC BY 3.0. The series and films in
+`catalogue.json` are invented.
