@@ -4,9 +4,10 @@
 Streams are Apple's public HLS examples, BBC R&D's public test card simulcast
 and Blender Foundation open movies (CC BY 3.0) from their publishers' test
 CDNs — no broadcaster channels, nothing copyrighted beyond the open licences
-(policy 2026-11-06). None of them has public listings, so the guide is filled
-from catalogue.json: 28 invented series and 16 invented films, each with its
-own artwork in art/. review-library.m3u offers the same 44 titles on demand.
+(policy 2026-11-06). They are presented as the nine channels of an invented
+broadcaster, Larkspur, and the guide is filled from catalogue.json: 28 invented
+series and 16 invented films, each with its own artwork in art/.
+review-library.m3u offers the same 44 titles on demand.
 The epg.pw path stays in the code for any channel given an (epg country, epg
 channel id) source.
 
@@ -42,52 +43,50 @@ USER_AGENT = "Mozilla/5.0 (reDiffusion review-assets builder)"
 # dropped for that reason). Apple's sample loop is channel 1.
 # The generator re-verifies master → variant → segment on every run and drops
 # anything that no longer plays (see stream_is_alive).
-# Logos: PNG renders from Wikimedia Commons (the app does not draw SVG), resolved
-# through the Commons API so the hashed paths are real. Programmes carry their own
-# picture (see LINEUPS); the logo stands in only on the epg.pw and fallback paths.
-COMMONS = "https://upload.wikimedia.org/wikipedia/commons/"
-COLOR_BARS_LOGO = COMMONS + "thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png"
-BBB_LOGO = COMMONS + "thumb/c/c5/Big_buck_bunny_poster_big.jpg/960px-Big_buck_bunny_poster_big.jpg"
-TOS_LOGO = COMMONS + "thumb/7/70/Tos-poster.png/960px-Tos-poster.png"
-# Landscape film frames for the guide: Apple TV draws no hero picture from a portrait poster.
-BBB_STILL = COMMONS + "5/5f/BBB-Bunny.png"
-TOS_STILL = COMMONS + "thumb/4/4b/Tears_of_Steel_frame_08_4a.jpg/1280px-Tears_of_Steel_frame_08_4a.jpg"
-TOS_STILL_2 = COMMONS + "thumb/1/18/Tears_of_Steel_frame_01_2a.jpg/1280px-Tears_of_Steel_frame_01_2a.jpg"
+# The channels belong to one invented broadcaster. The ids still name the test stream
+# behind each channel; keep them, because devices store their guide matches and
+# favourites by id. The app numbers a guide without channel numbers by NAME, so
+# "Larkspur" on its own is channel 1 and this list is in name order. Names must differ
+# by more than a quality marker (HEVC, HD, 4K…): the app merges names that don't.
+# Logos are names in art/channels: PNG, because the app does not draw SVG.
 APPLE_EXAMPLES = "https://devstreaming-cdn.apple.com/videos/streaming/examples/"
 BBC_RD_TESTCARD = "https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/"
 CHANNELS = [
-    ("apple.bipbop", "Apple HLS Sample Loop",
+    ("apple.bipbop", "Larkspur",
      APPLE_EXAMPLES + "img_bipbop_adv_example_ts/master.m3u8",
-     "Test", COLOR_BARS_LOGO, None),
-    # Live (not VOD): the channels that exercise the live pipeline. The
-    # numbers keep them apart: the app merges same-name streams and strips
-    # quality markers (HEVC, HD, 4K…) when comparing, so "Test Card" and
-    # "Test Card HEVC" would collapse into one channel with two variants.
-    ("bbc.rd.testcard", "BBC R&D Test Card 1",
-     BBC_RD_TESTCARD + "avc-full.m3u8",
-     "Test", COLOR_BARS_LOGO, None),
-    ("bbc.rd.testcard.hevc", "BBC R&D Test Card 2 HEVC",
-     BBC_RD_TESTCARD + "hevc-ctv.m3u8",
-     "Test", COLOR_BARS_LOGO, None),
-    ("apple.bipbop.fmp4", "Apple HLS Sample (fMP4)",
-     APPLE_EXAMPLES + "img_bipbop_adv_example_fmp4/master.m3u8",
-     "Test", COLOR_BARS_LOGO, None),
-    ("apple.bipbop.16x9", "Apple HLS Sample 16:9",
-     APPLE_EXAMPLES + "bipbop_16x9/bipbop_16x9_variant.m3u8",
-     "Test", COLOR_BARS_LOGO, None),
-    ("apple.bipbop.4x3", "Apple HLS Sample 4:3",
+     "Entertainment", "larkspur", None),
+    ("apple.bipbop.4x3", "Larkspur Comedy",
      APPLE_EXAMPLES + "bipbop_4x3/bipbop_4x3_variant.m3u8",
-     "Test", COLOR_BARS_LOGO, None),
-    ("mux.bbb", "Big Buck Bunny",
+     "Entertainment", "larkspur-comedy", None),
+    # The two BBC R&D streams are live (not VOD): they exercise the live pipeline.
+    ("bbc.rd.testcard", "Larkspur Crime",
+     BBC_RD_TESTCARD + "avc-full.m3u8",
+     "Drama", "larkspur-crime", None),
+    ("apple.bipbop.16x9", "Larkspur Drama",
+     APPLE_EXAMPLES + "bipbop_16x9/bipbop_16x9_variant.m3u8",
+     "Drama", "larkspur-drama", None),
+    ("bbc.rd.testcard.hevc", "Larkspur Factual",
+     BBC_RD_TESTCARD + "hevc-ctv.m3u8",
+     "Factual", "larkspur-factual", None),
+    ("mux.bbb", "Larkspur Kids",
      "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
-     "Blender", BBB_LOGO, None),
-    ("mux.tos", "Tears of Steel",
-     "https://test-streams.mux.dev/tos_ismc/main.m3u8",
-     "Blender", TOS_LOGO, None),
-    ("unified.tos", "Tears of Steel (fMP4)",
+     "Kids", "larkspur-kids", None),
+    ("apple.bipbop.fmp4", "Larkspur Play",
+     APPLE_EXAMPLES + "img_bipbop_adv_example_fmp4/master.m3u8",
+     "Entertainment", "larkspur-play", None),
+    ("unified.tos", "Larkspur Premiere",
      "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
-     "Blender", TOS_LOGO, None),
+     "Entertainment", "larkspur-premiere", None),
+    ("mux.tos", "Larkspur Sci-Fi",
+     "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+     "Drama", "larkspur-sci-fi", None),
 ]
+# Landscape film frames from Wikimedia Commons, for the slots that list the film a channel
+# really plays. (Apple TV draws no hero picture from a portrait poster.)
+COMMONS = "https://upload.wikimedia.org/wikipedia/commons/"
+BBB_STILL = COMMONS + "5/5f/BBB-Bunny.png"
+TOS_STILL = COMMONS + "thumb/4/4b/Tears_of_Steel_frame_08_4a.jpg/1280px-Tears_of_Steel_frame_08_4a.jpg"
+TOS_STILL_2 = COMMONS + "thumb/1/18/Tears_of_Steel_frame_01_2a.jpg/1280px-Tears_of_Steel_frame_01_2a.jpg"
 
 # Fallback blocks that pad an epg.pw channel once its public listings run out.
 # Entries are (title, minutes, [XMLTV categories]) — the categories are what the
@@ -109,17 +108,22 @@ TEST_SLOTS = [
 # then never become live channels for the guide to match ("Open Movies" did
 # exactly that on 2026-11-06).
 
+# Closes every invented listing. The catalogue asks for Buried Britain to be shown
+# as fictional archaeology, and nobody should take the test stream for a fault.
+FICTION_NOTE = "Fictional programme. This channel plays a test stream."
+
 # What each channel shows, in order, then round again. A string is a catalogue id:
 # a series airs its next episode each time its turn comes. A tuple is a fixed slot
 # (title, minutes, [categories], description, picture: a URL or a name in art/stills).
-# Each row mixes genres and lengths so the grid shows every genre colour and its
-# columns don't line up. The catalogue has no news or music, hence the two test
-# slots; Motor Mayhem carries the sport colour. The open-movie channels keep
-# listing the film that really plays.
+# Between them the channels cover every genre colour the app draws: the catalogue has no
+# news or music, hence those two slots, and Motor Mayhem carries the sport colour. The
+# open-movie channels list the film that really plays. Each title has one home, so the
+# same show is not on two channels at once.
 CATALOGUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue.json")
-TEST_NOTE = "The stream is a test loop; this title only exercises the guide."
-NEWS = ("Test News", 15, ["News"], TEST_NOTE, "test-news")
-MUSIC = ("Test Music", 30, ["Music"], TEST_NOTE, "test-music")
+NEWS = ("Larkspur News", 30, ["News"],
+        f"The day's headlines, followed by the weather.\n{FICTION_NOTE}", "test-news")
+MUSIC = ("Larkspur Sessions", 30, ["Music"],
+         f"Live music from the Larkspur studio.\n{FICTION_NOTE}", "test-music")
 BBB = ("Big Buck Bunny", 60, ["Animation", "Children"],
        "A gentle giant of a rabbit turns the tables on three bullying rodents. Open movie by the "
        "Blender Foundation (CC BY 3.0), and what this channel really plays.", BBB_STILL)
@@ -127,22 +131,19 @@ TOS = ("Tears of Steel", 60, ["Sci-Fi", "Movie"],
        "Years after a break-up on a bridge, a crew in Amsterdam restages it to stop a robot uprising. "
        "Open movie by the Blender Foundation (CC BY 3.0), and what this channel really plays.", TOS_STILL)
 LINEUPS = {
-    "apple.bipbop": ["001", "012", "019", "028", "004", "023", NEWS],
-    "bbc.rd.testcard": ["009", "008", "021", "005", "016", MUSIC],
-    "bbc.rd.testcard.hevc": ["011", "003", "024", "007", "025", NEWS],
-    "apple.bipbop.fmp4": ["015", "013", "026", "020", "027", MUSIC],
-    "apple.bipbop.16x9": ["F003", "F002", "F008", "F005", "F007", "F016", "F006"],
-    "apple.bipbop.4x3": ["022", "010", "014", "018", "017", NEWS],
-    "mux.bbb": [BBB, "006", "002"],
-    "mux.tos": [TOS, "F013", "F015", "F014"],
-    "unified.tos": ["F004", "F011", TOS[:4] + (TOS_STILL_2,), "F010", "F012", "F009", "F001"],
+    "apple.bipbop": [NEWS, "003", "011", MUSIC, "012", "007", MUSIC, "024", "003"],
+    "apple.bipbop.4x3": ["006", "018", "008", "F002", "006", "018", "008", "F016", "006", "018", "008", "F004"],
+    "bbc.rd.testcard": ["009", "016", "015", "F011", "017", "016", "F012"],
+    "apple.bipbop.16x9": ["023", "025", "026", "F005", "010", "027", "026", "F006"],
+    "bbc.rd.testcard.hevc": ["021", "014", NEWS, "021", "013", "013"],
+    "mux.bbb": [BBB, "001", "002", "005", "004"],
+    "apple.bipbop.fmp4": ["019", "022", "020"],
+    "unified.tos": ["F003", "F009", "F007", "F010", TOS[:4] + (TOS_STILL_2,), "F008", "F001"],
+    "mux.tos": [TOS, "028", "F013", "028", "F015", "028", "F014"],
 }
 # Slots are counted from this fixed moment, so what airs when depends only on the
 # line-up and the clock: tomorrow's rebuild agrees with the guide already on a device.
 SCHEDULE_EPOCH = dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc)
-# Closes every invented listing. The catalogue asks for Buried Britain to be shown
-# as fictional archaeology, and nobody should take the test stream for a fault.
-FICTION_NOTE = "Fictional programme. This channel plays a test stream."
 
 # GitHub Pages, not raw.githubusercontent.com: raw is rate limited per IP address and
 # starts answering 429 when a guide pulls a few dozen pictures through it.
@@ -403,6 +404,7 @@ def main():
     report = []
     published = []
     for index, (tvg_id, name, url, group, logo, source) in enumerate(CHANNELS):
+        logo = f"{args.art_url}channels/{logo}.png"
         alive, detail = stream_is_alive(url)
         if not alive and not args.keep_dead:
             report.append(f"{name}: DROPPED, stream failed ({detail})")

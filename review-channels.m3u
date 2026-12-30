@@ -1,19 +1,19 @@
 #EXTM3U x-tvg-url="https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-epg.xml"
-#EXTINF:-1 tvg-id="apple.bipbop" tvg-name="Apple HLS Sample Loop" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png" group-title="Test",Apple HLS Sample Loop
+#EXTINF:-1 tvg-id="apple.bipbop" tvg-name="Larkspur" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur.png" group-title="Entertainment",Larkspur
 https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8
-#EXTINF:-1 tvg-id="bbc.rd.testcard" tvg-name="BBC R&D Test Card 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png" group-title="Test",BBC R&D Test Card 1
-https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-full.m3u8
-#EXTINF:-1 tvg-id="bbc.rd.testcard.hevc" tvg-name="BBC R&D Test Card 2 HEVC" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png" group-title="Test",BBC R&D Test Card 2 HEVC
-https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/hevc-ctv.m3u8
-#EXTINF:-1 tvg-id="apple.bipbop.fmp4" tvg-name="Apple HLS Sample (fMP4)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png" group-title="Test",Apple HLS Sample (fMP4)
-https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
-#EXTINF:-1 tvg-id="apple.bipbop.16x9" tvg-name="Apple HLS Sample 16:9" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png" group-title="Test",Apple HLS Sample 16:9
-https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
-#EXTINF:-1 tvg-id="apple.bipbop.4x3" tvg-name="Apple HLS Sample 4:3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/SMPTE_Color_Bars_16x9.svg/960px-SMPTE_Color_Bars_16x9.svg.png" group-title="Test",Apple HLS Sample 4:3
+#EXTINF:-1 tvg-id="apple.bipbop.4x3" tvg-name="Larkspur Comedy" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-comedy.png" group-title="Entertainment",Larkspur Comedy
 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8
-#EXTINF:-1 tvg-id="mux.bbb" tvg-name="Big Buck Bunny" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/960px-Big_buck_bunny_poster_big.jpg" group-title="Blender",Big Buck Bunny
+#EXTINF:-1 tvg-id="bbc.rd.testcard" tvg-name="Larkspur Crime" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-crime.png" group-title="Drama",Larkspur Crime
+https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-full.m3u8
+#EXTINF:-1 tvg-id="apple.bipbop.16x9" tvg-name="Larkspur Drama" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-drama.png" group-title="Drama",Larkspur Drama
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+#EXTINF:-1 tvg-id="bbc.rd.testcard.hevc" tvg-name="Larkspur Factual" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-factual.png" group-title="Factual",Larkspur Factual
+https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/hevc-ctv.m3u8
+#EXTINF:-1 tvg-id="mux.bbb" tvg-name="Larkspur Kids" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-kids.png" group-title="Kids",Larkspur Kids
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
-#EXTINF:-1 tvg-id="mux.tos" tvg-name="Tears of Steel" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Tos-poster.png/960px-Tos-poster.png" group-title="Blender",Tears of Steel
-https://test-streams.mux.dev/tos_ismc/main.m3u8
-#EXTINF:-1 tvg-id="unified.tos" tvg-name="Tears of Steel (fMP4)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Tos-poster.png/960px-Tos-poster.png" group-title="Blender",Tears of Steel (fMP4)
+#EXTINF:-1 tvg-id="apple.bipbop.fmp4" tvg-name="Larkspur Play" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-play.png" group-title="Entertainment",Larkspur Play
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="unified.tos" tvg-name="Larkspur Premiere" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-premiere.png" group-title="Entertainment",Larkspur Premiere
 https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8
+#EXTINF:-1 tvg-id="mux.tos" tvg-name="Larkspur Sci-Fi" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-sci-fi.png" group-title="Drama",Larkspur Sci-Fi
+https://test-streams.mux.dev/tos_ismc/main.m3u8

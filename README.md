@@ -3,13 +3,14 @@
 Files a reviewer can paste into reDiffusion to see a populated guide and library and
 play something, without owning a tuner.
 
-- `review-channels.m3u` — nine live-style channels: Apple's public HLS example streams,
-  BBC R&D's public test card simulcast (AVC and HEVC), and two Blender Foundation open
-  movies from Mux's and Unified Streaming's public test CDNs. No broadcaster channels.
+- `review-channels.m3u` — the nine channels of an invented broadcaster, Larkspur (listed
+  below). They play Apple's public HLS example streams, BBC R&D's public test card
+  simulcast, and two Blender Foundation open movies from Mux's and Unified Streaming's
+  public test CDNs. No real broadcaster's channels.
 - `review-epg.xml` — XMLTV for exactly those channels. None of this content has public
   listings, so the guide is filled with invented programmes: episode titles, numbers,
-  descriptions, genres and a picture each. The rows cover all seven of the app's genre
-  colours, and every invented listing ends by saying it is fictional.
+  descriptions, genres and a picture each. Between them the channels cover all seven of
+  the app's genre colours, and every invented listing ends by saying it is fictional.
 - `review-library.m3u` — the same 44 titles on demand, with posters, on ten shelves.
   Each one plays Big Buck Bunny or Tears of Steel. The app does not group a playlist's
   episodes into seasons, so a series is a single title.
@@ -17,7 +18,7 @@ play something, without owning a tuner.
   both files. Edit it, or `LINEUPS` in the generator, to change what is on.
 - `art/stills/` — 16:9 guide pictures with no lettering, because the app crops the middle
   out of them on iPhone and fades the left edge on Mac and Apple TV. `art/posters/` — 2:3
-  library posters. File names are the catalogue ids.
+  library posters. File names are the catalogue ids. `art/channels/` — channel logos.
 - `build_review_assets.py` — regenerates the three playlist and guide files. Before
   writing, it plays each stream end to end (master, variant, a segment) and drops any that
   fail, because a master playlist can keep answering for months after a stream dies. The
@@ -26,6 +27,23 @@ play something, without owning a tuner.
   ```sh
   python3 build_review_assets.py --out /var/www/review
   ```
+
+## Channels
+
+| Channel | What's on | Plays (`tvg-id`) |
+| --- | --- | --- |
+| Larkspur | A bit of everything, plus news and music | `apple.bipbop` |
+| Larkspur Comedy | Mr. Pickle, Father Frank, Old Bailey, Old Rules, comedy films | `apple.bipbop.4x3` |
+| Larkspur Crime | Fracture, Whitmore QC, Justice Blackwood, Crown Chambers, thrillers | `bbc.rd.testcard` |
+| Larkspur Drama | Period drama series and films | `apple.bipbop.16x9` |
+| Larkspur Factual | Buried Britain, When Giants Roamed, The Breaking of a Nation, news | `bbc.rd.testcard.hevc` |
+| Larkspur Kids | Big Buck Bunny, The Wishing Button, Temple Trek and more | `mux.bbb` |
+| Larkspur Play | Junkyard Genius, Metal Mayhem, Motor Mayhem | `apple.bipbop.fmp4` |
+| Larkspur Premiere | Films | `unified.tos` |
+| Larkspur Sci-Fi | Tears of Steel, The Chrononaut, science fiction films | `mux.tos` |
+
+To rename a channel, change its name in `CHANNELS` and leave its id alone: devices store
+guide matches and favourites by id. The app numbers these channels by name order.
 
 ## Hosted copy
 
