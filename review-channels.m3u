@@ -1,19 +1,27 @@
 #EXTM3U x-tvg-url="https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-epg.xml"
-#EXTINF:-1 tvg-id="apple.bipbop" tvg-name="Larkspur" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur.png" group-title="Entertainment",Larkspur
+#EXTINF:-1 tvg-id="apple.bipbop" tvg-chno="1" tvg-name="Beaver One" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/beaver-one.png" group-title="Entertainment",Beaver One
 https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8
-#EXTINF:-1 tvg-id="apple.bipbop.4x3" tvg-name="Larkspur Comedy" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-comedy.png" group-title="Entertainment",Larkspur Comedy
-https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8
-#EXTINF:-1 tvg-id="bbc.rd.testcard" tvg-name="Larkspur Crime" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-crime.png" group-title="Drama",Larkspur Crime
+#EXTINF:-1 tvg-id="bbc.rd.testcard" tvg-chno="2" tvg-name="Beaver Two" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/beaver-two.png" group-title="Documentaries & Factual",Beaver Two
 https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-full.m3u8
-#EXTINF:-1 tvg-id="apple.bipbop.16x9" tvg-name="Larkspur Drama" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-drama.png" group-title="Drama",Larkspur Drama
-https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
-#EXTINF:-1 tvg-id="bbc.rd.testcard.hevc" tvg-name="Larkspur Factual" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-factual.png" group-title="Factual",Larkspur Factual
-https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/hevc-ctv.m3u8
-#EXTINF:-1 tvg-id="mux.bbb" tvg-name="Larkspur Kids" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-kids.png" group-title="Kids",Larkspur Kids
-https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
-#EXTINF:-1 tvg-id="apple.bipbop.fmp4" tvg-name="Larkspur Play" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-play.png" group-title="Entertainment",Larkspur Play
+#EXTINF:-1 tvg-id="apple.bipbop.fmp4" tvg-chno="3" tvg-name="Emerald Entertainment" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/emerald-entertainment.png" group-title="Entertainment",Emerald Entertainment
 https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
-#EXTINF:-1 tvg-id="unified.tos" tvg-name="Larkspur Premiere" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-premiere.png" group-title="Entertainment",Larkspur Premiere
+#EXTINF:-1 tvg-id="apple.bipbop.4x3" tvg-chno="4" tvg-name="Spark" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/spark.png" group-title="Entertainment",Spark
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8
+#EXTINF:-1 tvg-id="bbc.rd.testcard.hevc" tvg-chno="5" tvg-name="Platinum Sports" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/platinum-sports.png" group-title="Sports",Platinum Sports
+https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/hevc-ctv.m3u8
+#EXTINF:-1 tvg-id="apple.bipbop.16x9" tvg-chno="6" tvg-name="News 24" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/news-24.png" group-title="News",News 24
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+#EXTINF:-1 tvg-id="mux.bbb" tvg-chno="7" tvg-name="Splat!" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/splat.png" group-title="Kids",Splat!
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="mux.tos" tvg-chno="8" tvg-name="Popcorn Films" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/popcorn-films.png" group-title="Movies",Popcorn Films
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="bbc.rd.testcard.2" tvg-chno="9" tvg-name="Hummingbird News" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/hummingbird-news.png" group-title="News",Hummingbird News
+https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-full.m3u8
+#EXTINF:-1 tvg-id="bbc.rd.testcard.hevc.2" tvg-chno="10" tvg-name="Platinum Sports 2" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/platinum-sports-2.png" group-title="Sports",Platinum Sports 2
+https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/hevc-ctv.m3u8
+#EXTINF:-1 tvg-id="unified.tos" tvg-chno="21" tvg-name="Explore" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/explore.png" group-title="Documentaries & Factual",Explore
 https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8
-#EXTINF:-1 tvg-id="mux.tos" tvg-name="Larkspur Sci-Fi" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/larkspur-sci-fi.png" group-title="Drama",Larkspur Sci-Fi
+#EXTINF:-1 tvg-id="mux.bbb.2" tvg-chno="22" tvg-name="Jellybox" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/jellybox.png" group-title="Kids",Jellybox
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="mux.tos.2" tvg-chno="23" tvg-name="Big Screen 1" tvg-logo="https://ads1230.github.io/rediffusiontests/art/channels/big-screen-1.png" group-title="Movies",Big Screen 1
 https://test-streams.mux.dev/tos_ismc/main.m3u8

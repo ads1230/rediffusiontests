@@ -4,9 +4,9 @@
 Streams are Apple's public HLS examples, BBC R&D's public test card simulcast
 and Blender Foundation open movies (CC BY 3.0) from their publishers' test
 CDNs — no broadcaster channels, nothing copyrighted beyond the open licences
-(policy 2026-11-06). They are presented as the nine channels of an invented
-broadcaster, Larkspur, and the guide is filled from catalogue.json: 28 invented
-series and 16 invented films, each with its own artwork in art/.
+(policy 2026-11-06). They are presented as thirteen invented channels, and the
+guide is filled from catalogue.json: 28 invented series and 16 invented films,
+each with its own artwork in art/.
 review-library.m3u offers the same 44 titles on demand.
 The epg.pw path stays in the code for any channel given an (epg country, epg
 channel id) source.
@@ -19,6 +19,7 @@ dropped promptly.
 import argparse
 import collections
 import datetime as dt
+import functools
 import itertools
 import json
 import os
@@ -30,7 +31,7 @@ import xml.sax.saxutils as sx
 EPG_BASE = "https://epg.pw/xmltv/epg_{country}.xml"
 USER_AGENT = "Mozilla/5.0 (reDiffusion review-assets builder)"
 
-# tvg-id, display name, stream URL, group, logo, (epg country, epg channel id) or None
+# number, tvg-id, display name, stream URL, category, logo, (epg country, epg channel id) or None
 # Content policy (2026-11-06): ONLY Apple's own HLS example streams, BBC R&D's
 # public test card simulcast (a real live HLS stream, rdmedia.bbc.co.uk) and
 # Blender Foundation open movies (Big Buck Bunny, Tears of Steel — CC BY 3.0)
@@ -43,43 +44,43 @@ USER_AGENT = "Mozilla/5.0 (reDiffusion review-assets builder)"
 # dropped for that reason). Apple's sample loop is channel 1.
 # The generator re-verifies master → variant → segment on every run and drops
 # anything that no longer plays (see stream_is_alive).
-# The channels belong to one invented broadcaster. The ids still name the test stream
-# behind each channel; keep them, because devices store their guide matches and
-# favourites by id. The app numbers a guide without channel numbers by NAME, so
-# "Larkspur" on its own is channel 1 and this list is in name order. Names must differ
-# by more than a quality marker (HEVC, HD, 4K…): the app merges names that don't.
+# The channels are invented and share nine test streams. The ids name the stream behind each
+# one; keep them, because devices store their guide matches and favourites by id, and a
+# device that has the new guide but not yet the new playlist still finds its streams.
+# Numbers go out as tvg-chno and as <lcn>, which the app reads although it is not in the
+# XMLTV DTD; without them it numbers the guide by channel name. Names must differ by more
+# than a quality marker (HEVC, HD, 4K…): the app merges names that don't.
+# "Movies" is a safe category for an address ending in a real file name: the app files an
+# .m3u8 entry with a tvg-id and no duration as live whatever its group
+# (LiveTVM3UParser.isVODEntry). UNIFIED_TOS ends in "/.m3u8", which it does not recognise,
+# so that stream must stay off the Movies channels or the channel lands in the library.
 # Logos are names in art/channels: PNG, because the app does not draw SVG.
 APPLE_EXAMPLES = "https://devstreaming-cdn.apple.com/videos/streaming/examples/"
-BBC_RD_TESTCARD = "https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/"
+APPLE_TS = APPLE_EXAMPLES + "img_bipbop_adv_example_ts/master.m3u8"
+APPLE_FMP4 = APPLE_EXAMPLES + "img_bipbop_adv_example_fmp4/master.m3u8"
+APPLE_16X9 = APPLE_EXAMPLES + "bipbop_16x9/bipbop_16x9_variant.m3u8"
+APPLE_4X3 = APPLE_EXAMPLES + "bipbop_4x3/bipbop_4x3_variant.m3u8"
+# The two BBC R&D streams are live (not VOD): they exercise the live pipeline.
+BBC_AVC = "https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-full.m3u8"
+BBC_HEVC = "https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/hevc-ctv.m3u8"
+MUX_BBB = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+MUX_TOS = "https://test-streams.mux.dev/tos_ismc/main.m3u8"
+UNIFIED_TOS = ("https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/"
+               "tears-of-steel.ism/.m3u8")
 CHANNELS = [
-    ("apple.bipbop", "Larkspur",
-     APPLE_EXAMPLES + "img_bipbop_adv_example_ts/master.m3u8",
-     "Entertainment", "larkspur", None),
-    ("apple.bipbop.4x3", "Larkspur Comedy",
-     APPLE_EXAMPLES + "bipbop_4x3/bipbop_4x3_variant.m3u8",
-     "Entertainment", "larkspur-comedy", None),
-    # The two BBC R&D streams are live (not VOD): they exercise the live pipeline.
-    ("bbc.rd.testcard", "Larkspur Crime",
-     BBC_RD_TESTCARD + "avc-full.m3u8",
-     "Drama", "larkspur-crime", None),
-    ("apple.bipbop.16x9", "Larkspur Drama",
-     APPLE_EXAMPLES + "bipbop_16x9/bipbop_16x9_variant.m3u8",
-     "Drama", "larkspur-drama", None),
-    ("bbc.rd.testcard.hevc", "Larkspur Factual",
-     BBC_RD_TESTCARD + "hevc-ctv.m3u8",
-     "Factual", "larkspur-factual", None),
-    ("mux.bbb", "Larkspur Kids",
-     "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
-     "Kids", "larkspur-kids", None),
-    ("apple.bipbop.fmp4", "Larkspur Play",
-     APPLE_EXAMPLES + "img_bipbop_adv_example_fmp4/master.m3u8",
-     "Entertainment", "larkspur-play", None),
-    ("unified.tos", "Larkspur Premiere",
-     "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
-     "Entertainment", "larkspur-premiere", None),
-    ("mux.tos", "Larkspur Sci-Fi",
-     "https://test-streams.mux.dev/tos_ismc/main.m3u8",
-     "Drama", "larkspur-sci-fi", None),
+    (1, "apple.bipbop", "Beaver One", APPLE_TS, "Entertainment", "beaver-one", None),
+    (2, "bbc.rd.testcard", "Beaver Two", BBC_AVC, "Documentaries & Factual", "beaver-two", None),
+    (3, "apple.bipbop.fmp4", "Emerald Entertainment", APPLE_FMP4, "Entertainment", "emerald-entertainment", None),
+    (4, "apple.bipbop.4x3", "Spark", APPLE_4X3, "Entertainment", "spark", None),
+    (5, "bbc.rd.testcard.hevc", "Platinum Sports", BBC_HEVC, "Sports", "platinum-sports", None),
+    (6, "apple.bipbop.16x9", "News 24", APPLE_16X9, "News", "news-24", None),
+    (7, "mux.bbb", "Splat!", MUX_BBB, "Kids", "splat", None),
+    (8, "mux.tos", "Popcorn Films", MUX_TOS, "Movies", "popcorn-films", None),
+    (9, "bbc.rd.testcard.2", "Hummingbird News", BBC_AVC, "News", "hummingbird-news", None),
+    (10, "bbc.rd.testcard.hevc.2", "Platinum Sports 2", BBC_HEVC, "Sports", "platinum-sports-2", None),
+    (21, "unified.tos", "Explore", UNIFIED_TOS, "Documentaries & Factual", "explore", None),
+    (22, "mux.bbb.2", "Jellybox", MUX_BBB, "Kids", "jellybox", None),
+    (23, "mux.tos.2", "Big Screen 1", MUX_TOS, "Movies", "big-screen-1", None),
 ]
 # Landscape film frames from Wikimedia Commons, for the slots that list the film a channel
 # really plays. (Apple TV draws no hero picture from a portrait poster.)
@@ -103,27 +104,39 @@ TEST_SLOTS = [
     ("Test Game Show", 30, ["Game Show", "Entertainment"]),
     ("Test Weather", 15, ["Weather", "News"]),
 ]
-# Group names must avoid the app's VOD markers (movie, film, series, cinema,
-# vod…): LiveTVM3UParser.isVODEntry files such entries under VOD, and they
-# then never become live channels for the guide to match ("Open Movies" did
-# exactly that on 2026-11-06).
-
 # Closes every invented listing. The catalogue asks for Buried Britain to be shown
 # as fictional archaeology, and nobody should take the test stream for a fault.
 FICTION_NOTE = "Fictional programme. This channel plays a test stream."
 
 # What each channel shows, in order, then round again. A string is a catalogue id:
-# a series airs its next episode each time its turn comes. A tuple is a fixed slot
+# a series airs its next episode each time its turn comes ("021+66" starts 66 episodes
+# in, so the two channels with Buried Britain show different series, and their cycles
+# are staggered so it is never on both at once). A tuple is a fixed slot
 # (title, minutes, [categories], description, picture: a URL or a name in art/stills).
-# Between them the channels cover every genre colour the app draws: the catalogue has no
-# news or music, hence those two slots, and Motor Mayhem carries the sport colour. The
-# open-movie channels list the film that really plays. Each title has one home, so the
-# same show is not on two channels at once.
+# The catalogue has no news and little sport, so those channels use the sample programme
+# names the app's Up Next widget already shows for them. The channels on the open-movie
+# streams list the film that really plays. Between them they show every genre colour the
+# app draws except music.
 CATALOGUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue.json")
-NEWS = ("Larkspur News", 30, ["News"],
-        f"The day's headlines, followed by the weather.\n{FICTION_NOTE}", "test-news")
-MUSIC = ("Larkspur Sessions", 30, ["Music"],
-         f"Live music from the Larkspur studio.\n{FICTION_NOTE}", "test-music")
+
+
+def news(title, minutes, description, *more):
+    return (title, minutes, ["News", *more], f"{description}\n{FICTION_NOTE}", "test-news")
+
+
+def sport(title, minutes, description, picture):
+    return (title, minutes, ["Sport"], f"{description}\n{FICTION_NOTE}", picture)
+
+
+BRIEFING = news("The Briefing", 30, "The day's main stories, explained.")
+HEADLINES = news("Headlines", 30, "The latest news, sport and weather.")
+BUSINESS = news("Business Live", 30, "Markets, money and the companies making the news.", "Business")
+LATE_EDITION = news("Late Edition", 60, "Tomorrow's papers.")
+HUMMINGBIRD = news("Hummingbird News", 60, "News from home and around the world.")
+HUMMINGBIRD_WEATHER = news("Hummingbird Weather", 15, "The forecast for the day ahead.", "Weather")
+TRACK_DAY = sport("Track Day Live", 120, "Round nine of the season, with every lap.", "sport-track")
+MOTOR_WEEKLY = sport("Motor Weekly", 30, "Road tests, rebuilds and the week in motoring.", "sport-track")
+RINGSIDE = sport("Ringside Classics", 60, "Great bouts from the archive.", "sport-ring")
 BBB = ("Big Buck Bunny", 60, ["Animation", "Children"],
        "A gentle giant of a rabbit turns the tables on three bullying rodents. Open movie by the "
        "Blender Foundation (CC BY 3.0), and what this channel really plays.", BBB_STILL)
@@ -131,15 +144,19 @@ TOS = ("Tears of Steel", 60, ["Sci-Fi", "Movie"],
        "Years after a break-up on a bridge, a crew in Amsterdam restages it to stop a robot uprising. "
        "Open movie by the Blender Foundation (CC BY 3.0), and what this channel really plays.", TOS_STILL)
 LINEUPS = {
-    "apple.bipbop": [NEWS, "003", "011", MUSIC, "012", "007", MUSIC, "024", "003"],
-    "apple.bipbop.4x3": ["006", "018", "008", "F002", "006", "018", "008", "F016", "006", "018", "008", "F004"],
-    "bbc.rd.testcard": ["009", "016", "015", "F011", "017", "016", "F012"],
-    "apple.bipbop.16x9": ["023", "025", "026", "F005", "010", "027", "026", "F006"],
-    "bbc.rd.testcard.hevc": ["021", "014", NEWS, "021", "013", "013"],
-    "mux.bbb": [BBB, "001", "002", "005", "004"],
-    "apple.bipbop.fmp4": ["019", "022", "020"],
-    "unified.tos": ["F003", "F009", "F007", "F010", TOS[:4] + (TOS_STILL_2,), "F008", "F001"],
-    "mux.tos": [TOS, "028", "F013", "028", "F015", "028", "F014"],
+    "Beaver One": ["011", "028", "025", "016", "023", "010", "011"],
+    "Beaver Two": ["012", "021+66", "014", "012", "021+66"],
+    "Emerald Entertainment": ["024", "009", "026", "015", "027", "017"],
+    "Spark": ["007", "008", "006", "018", "008"],
+    "Platinum Sports": [TRACK_DAY, MOTOR_WEEKLY, "022", "022"],
+    "News 24": [BRIEFING, HEADLINES, BUSINESS, HEADLINES, BRIEFING, LATE_EDITION],
+    "Splat!": [BBB, "005", "004", "003"],
+    "Popcorn Films": [TOS, "F002", "F003", "F004", "F007", "F008", "F010", "F016"],
+    "Hummingbird News": [HUMMINGBIRD, HUMMINGBIRD_WEATHER],
+    "Platinum Sports 2": ["020", RINGSIDE, "020"],
+    "Explore": ["021", "013", "019"],
+    "Jellybox": ["001", "002", "001", "002", BBB],
+    "Big Screen 1": ["F013", "F012", "F014", "F001", "F015", TOS[:4] + (TOS_STILL_2,), "F011", "F006", "F009", "F005"],
 }
 # Slots are counted from this fixed moment, so what airs when depends only on the
 # line-up and the clock: tomorrow's rebuild agrees with the guide already on a device.
@@ -157,13 +174,13 @@ ART_URL = "https://ads1230.github.io/rediffusiontests/art/"
 # Same content policy as the channels: lighter titles play Big Buck Bunny, the rest
 # Tears of Steel, and the Unified copy (stream details burnt into the picture) stands
 # in only when neither answers. (stream URL, seconds)
-VOD_BBB = ("https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", 635)
-VOD_TOS = ("https://test-streams.mux.dev/tos_ismc/main.m3u8", 734)
-VOD_TOS_SPARE = ("https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/"
-                 "tears-of-steel.ism/.m3u8", 734)
+VOD_BBB = (MUX_BBB, 635)
+VOD_TOS = (MUX_TOS, 734)
+VOD_TOS_SPARE = (UNIFIED_TOS, 734)
 LIGHT_CATEGORIES = {"Children", "Comedy", "Sitcom", "Entertainment"}
 
 
+@functools.lru_cache(maxsize=None)  # channels share streams; check each one once
 def stream_is_alive(url, timeout=20):
     """Master → first variant → last segment (ranged GET). A 200 on the master
     alone proved worthless: dead channels keep serving a master for months."""
@@ -339,9 +356,10 @@ def catalogue_programmes(tvg_id, lineup, catalogue, days, art_url):
             return out
         episode = {}
         if isinstance(slot, str):
-            show = catalogue[slot]
+            show_id, _, skip = slot.partition("+")
+            show = catalogue[show_id]
             if show.get("episodes"):
-                episode = show["episodes"][aired[slot] % len(show["episodes"])]
+                episode = show["episodes"][(aired[slot] + int(skip or 0)) % len(show["episodes"])]
                 aired[slot] += 1
             title, categories = show["title"], show["categories"]
             minutes = episode.get("minutes", show["minutes"])
@@ -403,7 +421,7 @@ def main():
     programme_xml = []
     report = []
     published = []
-    for index, (tvg_id, name, url, group, logo, source) in enumerate(CHANNELS):
+    for index, (number, tvg_id, name, url, group, logo, source) in enumerate(CHANNELS):
         logo = f"{args.art_url}channels/{logo}.png"
         alive, detail = stream_is_alive(url)
         if not alive and not args.keep_dead:
@@ -411,9 +429,10 @@ def main():
             continue
         if not alive:
             report.append(f"{name}: WARNING stream failed ({detail}) but kept")
-        published.append((tvg_id, name, url, group, logo, source))
+        published.append((number, tvg_id, name, url, group, logo))
         icon = f'\n    <icon src="{sx.escape(logo)}" />' if logo else ""
-        channel_xml.append(f'  <channel id="{tvg_id}">\n    <display-name lang="en">{sx.escape(name)}</display-name>{icon}\n  </channel>')
+        channel_xml.append(f'  <channel id="{tvg_id}">\n    <display-name lang="en">{sx.escape(name)}</display-name>{icon}\n'
+                           f'    <lcn>{number}</lcn>\n  </channel>')
         progs = []
         if source:
             country, source_id = source
@@ -423,8 +442,8 @@ def main():
                 progs = extract_programmes(epg_cache[country], source_id, tvg_id, group=group, icon_url=logo or None)
             except Exception as exc:  # network trouble: fall back to generic blocks
                 report.append(f"{name}: epg.pw {country} unavailable ({exc}); using generic blocks")
-        if not progs and tvg_id in LINEUPS:
-            progs = catalogue_programmes(tvg_id, LINEUPS[tvg_id], catalogue, args.days, args.art_url)
+        if not progs and name in LINEUPS:
+            progs = catalogue_programmes(tvg_id, LINEUPS[name], catalogue, args.days, args.art_url)
             report.append(f"{name}: {len(progs)} catalogue programmes")
         elif not progs:
             progs = synthetic_programmes(tvg_id, TEST_SLOTS, args.days,
@@ -453,16 +472,16 @@ def main():
         + "\n".join(channel_xml) + "\n" + "\n".join(programme_xml) + "\n</tv>\n"
     )
     m3u_lines = [f'#EXTM3U x-tvg-url="{args.epg_url}"']
-    for tvg_id, name, url, group, logo, _ in published:
+    for number, tvg_id, name, url, group, logo in published:
         logo_attr = f' tvg-logo="{logo}"' if logo else ""
-        m3u_lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{name}"{logo_attr} group-title="{group}",{name}')
+        m3u_lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-chno="{number}" tvg-name="{name}"{logo_attr} group-title="{group}",{name}')
         m3u_lines.append(url)
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "review-epg.xml"), "w", encoding="utf-8") as f:
         f.write(xmltv)
     with open(os.path.join(args.out, "review-channels.m3u"), "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines) + "\n")
-    library = library_lines(catalogue, {channel[2] for channel in published}, args.art_url)
+    library = library_lines(catalogue, {channel[3] for channel in published}, args.art_url)
     if library:
         with open(os.path.join(args.out, "review-library.m3u"), "w", encoding="utf-8") as f:
             f.write("\n".join(["#EXTM3U"] + library) + "\n")

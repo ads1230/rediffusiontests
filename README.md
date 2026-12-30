@@ -3,14 +3,15 @@
 Files a reviewer can paste into reDiffusion to see a populated guide and library and
 play something, without owning a tuner.
 
-- `review-channels.m3u` — the nine channels of an invented broadcaster, Larkspur (listed
-  below). They play Apple's public HLS example streams, BBC R&D's public test card
-  simulcast, and two Blender Foundation open movies from Mux's and Unified Streaming's
-  public test CDNs. No real broadcaster's channels.
+- `review-channels.m3u` — thirteen invented channels (listed below). They share nine test
+  streams: Apple's public HLS examples, BBC R&D's public test card simulcast, and two
+  Blender Foundation open movies from Mux's and Unified Streaming's public test CDNs. No
+  real broadcaster's channels.
 - `review-epg.xml` — XMLTV for exactly those channels. None of this content has public
   listings, so the guide is filled with invented programmes: episode titles, numbers,
-  descriptions, genres and a picture each. Between them the channels cover all seven of
-  the app's genre colours, and every invented listing ends by saying it is fictional.
+  descriptions, genres and a picture each. Between them the channels cover every genre
+  colour the app draws except music, and every invented listing ends by saying it is
+  fictional.
 - `review-library.m3u` — the same 44 titles on demand, with posters, on ten shelves.
   Each one plays Big Buck Bunny or Tears of Steel. The app does not group a playlist's
   episodes into seasons, so a series is a single title.
@@ -30,20 +31,25 @@ play something, without owning a tuner.
 
 ## Channels
 
-| Channel | What's on | Plays (`tvg-id`) |
-| --- | --- | --- |
-| Larkspur | A bit of everything, plus news and music | `apple.bipbop` |
-| Larkspur Comedy | Mr. Pickle, Father Frank, Old Bailey, Old Rules, comedy films | `apple.bipbop.4x3` |
-| Larkspur Crime | Fracture, Whitmore QC, Justice Blackwood, Crown Chambers, thrillers | `bbc.rd.testcard` |
-| Larkspur Drama | Period drama series and films | `apple.bipbop.16x9` |
-| Larkspur Factual | Buried Britain, When Giants Roamed, The Breaking of a Nation, news | `bbc.rd.testcard.hevc` |
-| Larkspur Kids | Big Buck Bunny, The Wishing Button, Temple Trek and more | `mux.bbb` |
-| Larkspur Play | Junkyard Genius, Metal Mayhem, Motor Mayhem | `apple.bipbop.fmp4` |
-| Larkspur Premiere | Films | `unified.tos` |
-| Larkspur Sci-Fi | Tears of Steel, The Chrononaut, science fiction films | `mux.tos` |
+| No. | Channel | Category | What's on | `tvg-id` |
+| --- | --- | --- | --- | --- |
+| 1 | Beaver One | Entertainment | Drama: The Directorate, The Chrononaut, The Doctor's Daughter | `apple.bipbop` |
+| 2 | Beaver Two | Documentaries & Factual | The Living Ocean, Buried Britain, The Breaking of a Nation | `bbc.rd.testcard` |
+| 3 | Emerald Entertainment | Entertainment | Drama: Fracture, Whitmore QC, The Ashbourne Dynasty | `apple.bipbop.fmp4` |
+| 4 | Spark | Entertainment | Mr. Pickle, Father Frank, The Labyrinth of Legends | `apple.bipbop.4x3` |
+| 5 | Platinum Sports | Sports | Track Day Live, Motor Weekly, Motor Mayhem | `bbc.rd.testcard.hevc` |
+| 6 | News 24 | News | The Briefing, Headlines, Business Live, Late Edition | `apple.bipbop.16x9` |
+| 7 | Splat! | Kids | Big Buck Bunny, Payback Playground, Temple Trek | `mux.bbb` |
+| 8 | Popcorn Films | Movies | Tears of Steel, comedy and romance films | `mux.tos` |
+| 9 | Hummingbird News | News | News bulletins and the weather | `bbc.rd.testcard.2` |
+| 10 | Platinum Sports 2 | Sports | Metal Mayhem, Ringside Classics | `bbc.rd.testcard.hevc.2` |
+| 21 | Explore | Documentaries & Factual | Buried Britain, When Giants Roamed, Junkyard Genius | `unified.tos` |
+| 22 | Jellybox | Kids | The Wishing Button, The Borrowed Minute, Big Buck Bunny | `mux.bbb.2` |
+| 23 | Big Screen 1 | Movies | Drama and science fiction films, Tears of Steel | `mux.tos.2` |
 
-To rename a channel, change its name in `CHANNELS` and leave its id alone: devices store
-guide matches and favourites by id. The app numbers these channels by name order.
+To rename or renumber a channel, change it in `CHANNELS` and leave its id alone: devices
+store guide matches and favourites by id. The number goes into both files (`tvg-chno` and
+`<lcn>`); the app reads `<lcn>`, although it is not part of the XMLTV DTD.
 
 ## Hosted copy
 
