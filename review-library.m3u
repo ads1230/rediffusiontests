@@ -1,0 +1,89 @@
+#EXTM3U
+#EXTINF:635 tvg-id="001-the-wishing-button" tvg-name="The Wishing Button" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/001-the-wishing-button.jpg" group-title="Family Series [EN]",The Wishing Button
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="002-the-borrowed-minute" tvg-name="The Borrowed Minute" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/002-the-borrowed-minute.jpg" group-title="Family Series [EN]",The Borrowed Minute
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="003-my-family-is-from-mars" tvg-name="My Family Is From Mars" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/003-my-family-is-from-mars.jpg" group-title="Family Series [EN]",My Family Is From Mars
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="004-temple-trek" tvg-name="Temple Trek" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/004-temple-trek.jpg" group-title="Family Series [EN]",Temple Trek
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="005-payback-playground" tvg-name="Payback Playground" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/005-payback-playground.jpg" group-title="Family Series [EN]",Payback Playground
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="006-mr-pickle" tvg-name="Mr. Pickle" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/006-mr-pickle.jpg" group-title="Comedy Series [EN]",Mr. Pickle
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="007-the-labyrinth-of-legends" tvg-name="The Labyrinth of Legends" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/007-the-labyrinth-of-legends.jpg" group-title="Entertainment Series [EN]",The Labyrinth of Legends
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="008-father-frank" tvg-name="Father Frank" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/008-father-frank.jpg" group-title="Comedy Series [EN]",Father Frank
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="009-fracture" tvg-name="Fracture" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/009-fracture.jpg" group-title="Crime Series [EN]",Fracture
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="010-where-the-river-runs" tvg-name="Where the River Runs" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/010-where-the-river-runs.jpg" group-title="Period Drama Series [EN]",Where the River Runs
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="011-the-directorate" tvg-name="The Directorate" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/011-the-directorate.jpg" group-title="Crime Series [EN]",The Directorate
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="012-the-living-ocean" tvg-name="The Living Ocean" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/012-the-living-ocean.jpg" group-title="Documentary Series [EN]",The Living Ocean
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="013-when-giants-roamed" tvg-name="When Giants Roamed" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/013-when-giants-roamed.jpg" group-title="Documentary Series [EN]",When Giants Roamed
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="014-the-breaking-of-a-nation" tvg-name="The Breaking of a Nation" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/014-the-breaking-of-a-nation.jpg" group-title="Documentary Series [EN]",The Breaking of a Nation
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="015-whitmore-qc" tvg-name="Whitmore QC" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/015-whitmore-qc.jpg" group-title="Crime Series [EN]",Whitmore QC
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="016-justice-blackwood" tvg-name="Justice Blackwood" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/016-justice-blackwood.jpg" group-title="Crime Series [EN]",Justice Blackwood
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="017-crown-chambers" tvg-name="Crown Chambers" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/017-crown-chambers.jpg" group-title="Crime Series [EN]",Crown Chambers
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="018-old-bailey-old-rules" tvg-name="Old Bailey, Old Rules" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/018-old-bailey-old-rules.jpg" group-title="Comedy Series [EN]",Old Bailey, Old Rules
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="019-junkyard-genius" tvg-name="Junkyard Genius" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/019-junkyard-genius.jpg" group-title="Entertainment Series [EN]",Junkyard Genius
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="020-metal-mayhem" tvg-name="Metal Mayhem" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/020-metal-mayhem.jpg" group-title="Entertainment Series [EN]",Metal Mayhem
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="021-buried-britain" tvg-name="Buried Britain" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/021-buried-britain.jpg" group-title="Documentary Series [EN]",Buried Britain
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="022-motor-mayhem" tvg-name="Motor Mayhem" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/022-motor-mayhem.jpg" group-title="Entertainment Series [EN]",Motor Mayhem
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="023-cotton-and-coal" tvg-name="Cotton and Coal" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/023-cotton-and-coal.jpg" group-title="Period Drama Series [EN]",Cotton and Coal
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="024-the-ashbourne-dynasty" tvg-name="The Ashbourne Dynasty" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/024-the-ashbourne-dynasty.jpg" group-title="Period Drama Series [EN]",The Ashbourne Dynasty
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="025-the-doctor-s-daughter" tvg-name="The Doctor’s Daughter" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/025-the-doctor-s-daughter.jpg" group-title="Period Drama Series [EN]",The Doctor’s Daughter
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="026-the-house-of-beaumont" tvg-name="The House of Beaumont" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/026-the-house-of-beaumont.jpg" group-title="Period Drama Series [EN]",The House of Beaumont
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="027-the-lives-of-ashwick" tvg-name="The Lives of Ashwick" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/027-the-lives-of-ashwick.jpg" group-title="Period Drama Series [EN]",The Lives of Ashwick
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="028-the-chrononaut" tvg-name="The Chrononaut" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/028-the-chrononaut.jpg" group-title="Family Series [EN]",The Chrononaut
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F001-cold-turkey" tvg-name="Cold Turkey" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F001-cold-turkey.jpg" group-title="Drama Movies [EN]",Cold Turkey
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F002-bare-necessities" tvg-name="Bare Necessities" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F002-bare-necessities.jpg" group-title="Comedy Movies [EN]",Bare Necessities
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F003-three-cheers-and-a-goodbye" tvg-name="Three Cheers and a Goodbye" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F003-three-cheers-and-a-goodbye.jpg" group-title="Romance Movies [EN]",Three Cheers and a Goodbye
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F004-crooked-odds" tvg-name="Crooked Odds" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F004-crooked-odds.jpg" group-title="Comedy Movies [EN]",Crooked Odds
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F005-hearts-and-prudence" tvg-name="Hearts and Prudence" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F005-hearts-and-prudence.jpg" group-title="Romance Movies [EN]",Hearts and Prudence
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F006-the-things-left-unsaid" tvg-name="The Things Left Unsaid" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F006-the-things-left-unsaid.jpg" group-title="Romance Movies [EN]",The Things Left Unsaid
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F007-a-poets-folly" tvg-name="A Poet's Folly" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F007-a-poets-folly.jpg" group-title="Romance Movies [EN]",A Poet's Folly
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F008-somewhere-in-chelsea" tvg-name="Somewhere in Chelsea" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F008-somewhere-in-chelsea.jpg" group-title="Romance Movies [EN]",Somewhere in Chelsea
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F009-beyond-the-walls" tvg-name="Beyond the Walls" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F009-beyond-the-walls.jpg" group-title="Drama Movies [EN]",Beyond the Walls
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F010-midnight-stories" tvg-name="Midnight Stories" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F010-midnight-stories.jpg" group-title="Comedy Movies [EN]",Midnight Stories
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F011-the-quiet-mind" tvg-name="The Quiet Mind" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F011-the-quiet-mind.jpg" group-title="Drama Movies [EN]",The Quiet Mind
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F012-made-men" tvg-name="Made Men" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F012-made-men.jpg" group-title="Drama Movies [EN]",Made Men
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F013-primeval-island" tvg-name="Primeval Island" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F013-primeval-island.jpg" group-title="Science Fiction Movies [EN]",Primeval Island
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F014-the-construct" tvg-name="The Construct" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F014-the-construct.jpg" group-title="Science Fiction Movies [EN]",The Construct
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F015-extinction-protocol" tvg-name="Extinction Protocol" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F015-extinction-protocol.jpg" group-title="Science Fiction Movies [EN]",Extinction Protocol
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F016-the-perfect-life" tvg-name="The Perfect Life" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F016-the-perfect-life.jpg" group-title="Comedy Movies [EN]",The Perfect Life
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
