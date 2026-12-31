@@ -12,10 +12,10 @@ play something, without owning a tuner.
   descriptions, genres and a picture each. Between them the channels cover every genre
   colour the app draws except music, and every invented listing ends by saying it is
   fictional.
-- `review-library.m3u` — the same 44 titles on demand, with posters, on ten shelves.
+- `review-library.m3u` — the same 54 titles on demand, with posters, on ten shelves.
   Each one plays Big Buck Bunny or Tears of Steel. The app does not group a playlist's
   episodes into seasons, so a series is a single title.
-- `catalogue.json` — the 28 series (942 episodes and two specials) and 16 films behind
+- `catalogue.json` — the 38 series (1,044 episodes and two specials) and 16 films behind
   both files. Edit it, or `LINEUPS` in the generator, to change what is on.
 - `art/stills/` — 16:9 guide pictures with no lettering, because the app crops the middle
   out of them on iPhone and fades the left edge on Mac and Apple TV. `art/posters/` — 2:3
@@ -33,18 +33,18 @@ play something, without owning a tuner.
 
 | No. | Channel | Category | What's on | `tvg-id` |
 | --- | --- | --- | --- | --- |
-| 1 | Beaver One | Entertainment | Drama: The Directorate, The Chrononaut, The Doctor's Daughter | `apple.bipbop` |
+| 1 | Beaver One | Entertainment | Drama: The Quiet Carriage, The Chrononaut, The Doctor's Daughter | `apple.bipbop` |
 | 2 | Beaver Two | Documentaries & Factual | The Living Ocean, Buried Britain, The Breaking of a Nation | `bbc.rd.testcard` |
-| 3 | Emerald Entertainment | Entertainment | Drama: Fracture, Whitmore QC, The Ashbourne Dynasty | `apple.bipbop.fmp4` |
-| 4 | Spark | Entertainment | Mr. Pickle, Father Frank, The Labyrinth of Legends | `apple.bipbop.4x3` |
+| 3 | Emerald Entertainment | Entertainment | Drama: Slack Water, Lantern Quay, Whitmore QC | `apple.bipbop.fmp4` |
+| 4 | Spark | Entertainment | Father Frank, The Labyrinth of Legends, Turnkey | `apple.bipbop.4x3` |
 | 5 | Platinum Sports | Sports | Track Day Live, Motor Weekly, Motor Mayhem | `bbc.rd.testcard.hevc` |
 | 6 | News 24 | News | The Briefing, Headlines, Business Live, Late Edition | `apple.bipbop.16x9` |
-| 7 | Splat! | Kids | Big Buck Bunny, Payback Playground, Temple Trek | `mux.bbb` |
+| 7 | Splat! | Kids | Bed, Breakfast and Dragon, Payback Playground, Big Buck Bunny | `mux.bbb` |
 | 8 | Popcorn Films | Movies | Tears of Steel, comedy and romance films | `mux.tos` |
 | 9 | Hummingbird News | News | News bulletins and the weather | `bbc.rd.testcard.2` |
 | 10 | Platinum Sports 2 | Sports | Metal Mayhem, Ringside Classics | `bbc.rd.testcard.hevc.2` |
 | 21 | Explore | Documentaries & Factual | Buried Britain, When Giants Roamed, Junkyard Genius | `unified.tos` |
-| 22 | Jellybox | Kids | The Wishing Button, The Borrowed Minute, Big Buck Bunny | `mux.bbb.2` |
+| 22 | Jellybox | Kids | The Wishing Button, The Midnight Postbox, Big Buck Bunny | `mux.bbb.2` |
 | 23 | Big Screen 1 | Movies | Drama and science fiction films, Tears of Steel | `mux.tos.2` |
 
 To rename or renumber a channel, change it in `CHANNELS` and leave its id alone: devices
@@ -79,4 +79,5 @@ survive, which fails the Actions job.
 
 Big Buck Bunny: (c) copyright Blender Foundation | www.bigbuckbunny.org. Tears of Steel:
 (CC) Blender Foundation | mango.blender.org. Both CC BY 3.0. The series and films in
-`catalogue.json` are invented.
+`catalogue.json` are invented. The pictures for series 029 to 038, the sport and news
+pictures and the channel logos were drawn in code for this guide.

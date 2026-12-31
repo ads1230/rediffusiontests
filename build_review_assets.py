@@ -5,9 +5,9 @@ Streams are Apple's public HLS examples, BBC R&D's public test card simulcast
 and Blender Foundation open movies (CC BY 3.0) from their publishers' test
 CDNs — no broadcaster channels, nothing copyrighted beyond the open licences
 (policy 2026-11-06). They are presented as thirteen invented channels, and the
-guide is filled from catalogue.json: 28 invented series and 16 invented films,
+guide is filled from catalogue.json: 38 invented series and 16 invented films,
 each with its own artwork in art/.
-review-library.m3u offers the same 44 titles on demand.
+review-library.m3u offers the same 54 titles on demand.
 The epg.pw path stays in the code for any channel given an (epg country, epg
 channel id) source.
 
@@ -111,7 +111,8 @@ FICTION_NOTE = "Fictional programme. This channel plays a test stream."
 # What each channel shows, in order, then round again. A string is a catalogue id:
 # a series airs its next episode each time its turn comes ("021+66" starts 66 episodes
 # in, so the two channels with Buried Britain show different series, and their cycles
-# are staggered so it is never on both at once). A tuple is a fixed slot
+# are staggered so it is never on both at once). The two children's cycles are the same
+# length for the same reason: both show Big Buck Bunny. A tuple is a fixed slot
 # (title, minutes, [categories], description, picture: a URL or a name in art/stills).
 # The catalogue has no news and little sport, so those channels use the sample programme
 # names the app's Up Next widget already shows for them. The channels on the open-movie
@@ -144,18 +145,18 @@ TOS = ("Tears of Steel", 60, ["Sci-Fi", "Movie"],
        "Years after a break-up on a bridge, a crew in Amsterdam restages it to stop a robot uprising. "
        "Open movie by the Blender Foundation (CC BY 3.0), and what this channel really plays.", TOS_STILL)
 LINEUPS = {
-    "Beaver One": ["011", "028", "025", "016", "023", "010", "011"],
+    "Beaver One": ["011", "036", "025", "028", "038", "016", "032", "010", "011"],
     "Beaver Two": ["012", "021+66", "014", "012", "021+66"],
-    "Emerald Entertainment": ["024", "009", "026", "015", "027", "017"],
-    "Spark": ["007", "008", "006", "018", "008"],
+    "Emerald Entertainment": ["024", "035", "033", "015", "026", "009", "034", "023", "027", "017"],
+    "Spark": ["007", "008", "037", "006", "018", "008"],
     "Platinum Sports": [TRACK_DAY, MOTOR_WEEKLY, "022", "022"],
     "News 24": [BRIEFING, HEADLINES, BUSINESS, HEADLINES, BRIEFING, LATE_EDITION],
-    "Splat!": [BBB, "005", "004", "003"],
+    "Splat!": [BBB, "031", "005", "030", "004", "003"],
     "Popcorn Films": [TOS, "F002", "F003", "F004", "F007", "F008", "F010", "F016"],
     "Hummingbird News": [HUMMINGBIRD, HUMMINGBIRD_WEATHER],
     "Platinum Sports 2": ["020", RINGSIDE, "020"],
     "Explore": ["021", "013", "019"],
-    "Jellybox": ["001", "002", "001", "002", BBB],
+    "Jellybox": ["001", "002", "029", "002", "001", "029", BBB, "002"],
     "Big Screen 1": ["F013", "F012", "F014", "F001", "F015", TOS[:4] + (TOS_STILL_2,), "F011", "F006", "F009", "F005"],
 }
 # Slots are counted from this fixed moment, so what airs when depends only on the
