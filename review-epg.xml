@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE tv SYSTEM "xmltv.dtd">
-<tv date="20261231082831 +0000" generator-info-name="reDiffusion review assets" source-info-name="Fictional TV and film catalogue">
+<tv date="20261231104627 +0000" generator-info-name="reDiffusion review assets" source-info-name="Fictional TV and film catalogue">
   <channel id="apple.bipbop">
     <display-name lang="en">Beaver One</display-name>
     <icon src="https://ads1230.github.io/rediffusiontests/art/channels/beaver-one.png" />
@@ -66,30 +66,6 @@
     <icon src="https://ads1230.github.io/rediffusiontests/art/channels/big-screen-1.png" />
     <lcn>23</lcn>
   </channel>
-  <programme start="20261231020000 +0000" stop="20261231030000 +0000" channel="apple.bipbop">
-    <title lang="en">The Doctor’s Daughter</title>
-    <sub-title lang="en">Beyond the Drawing Room</sub-title>
-    <desc lang="en">William asks Amelia to visit the people who use the village water. Their accounts matter more to him than the word of the great and good. The rounds give them precious time together. At home, Celia asks why Amelia assumes her only place is working unpaid beside her father.
-Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Drama</category>
-    <category lang="en">Period Drama</category>
-    <category lang="en">Romance</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/025-the-doctor-s-daughter.jpg" />
-    <episode-num system="xmltv_ns">0.2.</episode-num>
-    <episode-num system="onscreen">S01E03</episode-num>
-  </programme>
-  <programme start="20261231030000 +0000" stop="20261231034500 +0000" channel="apple.bipbop">
-    <title lang="en">The Chrononaut</title>
-    <sub-title lang="en">A Guest at Every Door</sub-title>
-    <desc lang="en">A charming station offers every passenger a welcome in a real home. Alice wonders why the hosts never say no. As visitors settle into other people’s rooms, the Wanderer learns how much the hosts depend on the supply trains that keep the tradition alive.
-Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Drama</category>
-    <category lang="en">Sci-Fi</category>
-    <category lang="en">Adventure</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/028-the-chrononaut.jpg" />
-    <episode-num system="xmltv_ns">1.2.</episode-num>
-    <episode-num system="onscreen">S02E03</episode-num>
-  </programme>
   <programme start="20261231034500 +0000" stop="20261231044500 +0000" channel="apple.bipbop">
     <title lang="en">Highly Commended</title>
     <sub-title lang="en">The Bee Inspector</sub-title>
@@ -684,28 +660,41 @@ Fictional programme. This channel plays a test stream.</desc>
     <episode-num system="xmltv_ns">0.2.</episode-num>
     <episode-num system="onscreen">S01E03</episode-num>
   </programme>
-  <programme start="20261231020000 +0000" stop="20261231030000 +0000" channel="bbc.rd.testcard">
-    <title lang="en">Buried Britain</title>
-    <sub-title lang="en">Life Beyond the Moat</sub-title>
-    <desc lang="en">Platforms outside Heron Castle may represent a dependent village or temporary markets serving the household. A market serving the castle might leave plenty of evidence of busy days. Malcolm wants to know what went on after the traders went home.
+  <programme start="20270102080000 +0000" stop="20270102090000 +0000" channel="apple.bipbop">
+    <title lang="en">The Doctor’s Daughter</title>
+    <sub-title lang="en">Beyond the Drawing Room</sub-title>
+    <desc lang="en">William asks Amelia to visit the people who use the village water. Their accounts matter more to him than the word of the great and good. The rounds give them precious time together. At home, Celia asks why Amelia assumes her only place is working unpaid beside her father.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Documentary</category>
-    <category lang="en">History</category>
-    <category lang="en">Archaeology</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/021-buried-britain.jpg" />
-    <episode-num system="xmltv_ns">15.5.</episode-num>
-    <episode-num system="onscreen">S16E06</episode-num>
+    <category lang="en">Drama</category>
+    <category lang="en">Period Drama</category>
+    <category lang="en">Romance</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/025-the-doctor-s-daughter.jpg" />
+    <episode-num system="xmltv_ns">0.2.</episode-num>
+    <episode-num system="onscreen">S01E03</episode-num>
   </programme>
-  <programme start="20261231030000 +0000" stop="20261231040000 +0000" channel="bbc.rd.testcard">
-    <title lang="en">The Living Ocean</title>
-    <sub-title lang="en">The Invisible Harvest</sub-title>
-    <desc lang="en">How do some of the biggest animals in the ocean live on some of the smallest? Follow the trail from tiny plankton to the giants that depend on them. Under the microscope, tiny organisms come into focus. Out at sea, the feeding habits of much larger animals show just how far their influence reaches.
+  <programme start="20270102090000 +0000" stop="20270102094500 +0000" channel="apple.bipbop">
+    <title lang="en">The Chrononaut</title>
+    <sub-title lang="en">Lessons for a Future Pupil</sub-title>
+    <desc lang="en">A school teaches children careers promised by a station whose connection was cancelled before they were born. The pupils are ready for a future they can’t reach. Alice wants to know what the teachers have been told about the line.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Documentary</category>
-    <category lang="en">Nature</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/012-the-living-ocean.jpg" />
-    <episode-num system="xmltv_ns">0.0.</episode-num>
-    <episode-num system="onscreen">S01E01</episode-num>
+    <category lang="en">Drama</category>
+    <category lang="en">Sci-Fi</category>
+    <category lang="en">Adventure</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/028-the-chrononaut.jpg" />
+    <episode-num system="xmltv_ns">2.2.</episode-num>
+    <episode-num system="onscreen">S03E03</episode-num>
+  </programme>
+  <programme start="20270102094500 +0000" stop="20270102104500 +0000" channel="apple.bipbop">
+    <title lang="en">Highly Commended</title>
+    <sub-title lang="en">The Jam Tent</sub-title>
+    <desc lang="en">The jam judge collapses after the raspberry. Four ladies with rosettes have a motive each. Winifred has tasted one of the entries before, under another name. Arun has to seal the tent with forty people and a brass band inside. The scones are going stale and nobody’s confessing.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Drama</category>
+    <category lang="en">Crime</category>
+    <category lang="en">Comedy</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/038-highly-commended.jpg" />
+    <episode-num system="xmltv_ns">0.2.</episode-num>
+    <episode-num system="onscreen">S01E03</episode-num>
   </programme>
   <programme start="20261231040000 +0000" stop="20261231050000 +0000" channel="bbc.rd.testcard">
     <title lang="en">Buried Britain</title>
@@ -1300,28 +1289,28 @@ Fictional programme. This channel plays a test stream.</desc>
     <episode-num system="xmltv_ns">0.1.</episode-num>
     <episode-num system="onscreen">S01E02</episode-num>
   </programme>
-  <programme start="20261231014500 +0000" stop="20261231024500 +0000" channel="apple.bipbop.fmp4">
-    <title lang="en">Lantern Quay</title>
-    <sub-title lang="en">Wind in the East</sub-title>
-    <desc lang="en">A week of bad weather fills the quay with boats and the inn with sailors. Morwenna has berths for twenty and a queue of thirty-one. Everybody wants a word with Davy. Young Pascoe has learned to say he’s just stepped out. Captain Hale is beginning to count how often.
+  <programme start="20270102080000 +0000" stop="20270102090000 +0000" channel="bbc.rd.testcard">
+    <title lang="en">The Living Ocean</title>
+    <sub-title lang="en">The Seasonal Edge</sub-title>
+    <desc lang="en">In polar waters the seasons set the table. Changing light and shifting ice decide when animals get a chance to feed. Some travel long distances to arrive at just the right moment. What happens when the timing of a seasonal feast begins to change?
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Drama</category>
-    <category lang="en">Period Drama</category>
-    <category lang="en">Romance</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/033-lantern-quay.jpg" />
-    <episode-num system="xmltv_ns">0.1.</episode-num>
-    <episode-num system="onscreen">S01E02</episode-num>
+    <category lang="en">Documentary</category>
+    <category lang="en">Nature</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/012-the-living-ocean.jpg" />
+    <episode-num system="xmltv_ns">0.3.</episode-num>
+    <episode-num system="onscreen">S01E04</episode-num>
   </programme>
-  <programme start="20261231024500 +0000" stop="20261231040000 +0000" channel="apple.bipbop.fmp4">
-    <title lang="en">Whitmore QC</title>
-    <sub-title lang="en">An Affordable Answer</sub-title>
-    <desc lang="en">A struggling defendant wants to plead guilty to end a case threatening her employment. Leila sees a possible defence. Fighting the charge could cost the woman her job. Arthur must help her weigh her chances while his junior follows a lead others have missed.
+  <programme start="20270102090000 +0000" stop="20270102100000 +0000" channel="bbc.rd.testcard">
+    <title lang="en">Buried Britain</title>
+    <sub-title lang="en">Copper Row’s Other Story</sub-title>
+    <desc lang="en">Was Copper Row a gift to the workforce or a way of keeping tenants in line? Residents help tell the story of the company village. The official version has little to say about what families changed once they moved in. New questions about the rents bring the two accounts together.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Drama</category>
-    <category lang="en">Legal Drama</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/015-whitmore-qc.jpg" />
-    <episode-num system="xmltv_ns">1.1.</episode-num>
-    <episode-num system="onscreen">S02E02</episode-num>
+    <category lang="en">Documentary</category>
+    <category lang="en">History</category>
+    <category lang="en">Archaeology</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/021-buried-britain.jpg" />
+    <episode-num system="xmltv_ns">19.3.</episode-num>
+    <episode-num system="onscreen">S20E04</episode-num>
   </programme>
   <programme start="20261231040000 +0000" stop="20261231050000 +0000" channel="apple.bipbop.fmp4">
     <title lang="en">The House of Beaumont</title>
@@ -1904,38 +1893,27 @@ Fictional programme. This channel plays a test stream.</desc>
     <episode-num system="xmltv_ns">2.0.</episode-num>
     <episode-num system="onscreen">S03E01</episode-num>
   </programme>
-  <programme start="20261231013000 +0000" stop="20261231023000 +0000" channel="apple.bipbop.4x3">
-    <title lang="en">Turnkey</title>
-    <sub-title lang="en">Combination</sub-title>
-    <desc lang="en">Eight digits will open the safe. The only man who knew them has lost his memory. His three children all remember different birthdays. Cass listens to the dial while Ruth listens to the family. One of them has been trying numbers for a month, and has the first six right.
+  <programme start="20270102081500 +0000" stop="20270102091500 +0000" channel="apple.bipbop.fmp4">
+    <title lang="en">Fracture</title>
+    <sub-title lang="en">A Place Promised — Part I</sub-title>
+    <desc lang="en">Two former clients accuse an employment agency of breaking its promises. When an adviser dies, suspicion falls on them. Back at work under supervision, Mercer hears two very different stories. Shaw searches for a meeting missing from the diary.
 Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">Drama</category>
     <category lang="en">Crime</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/037-turnkey.jpg" />
-    <episode-num system="xmltv_ns">0.4.</episode-num>
-    <episode-num system="onscreen">S01E05</episode-num>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/009-fracture.jpg" />
+    <episode-num system="xmltv_ns">2.0.</episode-num>
+    <episode-num system="onscreen">S03E01</episode-num>
   </programme>
-  <programme start="20261231023000 +0000" stop="20261231030000 +0000" channel="apple.bipbop.4x3">
-    <title lang="en">Mr. Pickle</title>
-    <sub-title lang="en">Rain on the Rehearsal</sub-title>
-    <desc lang="en">Determined to hide a leak from Mr Crump, Pickle builds a maze of buckets and channels. The drips keep coming. The hall is almost ready for rehearsal. Getting the performers from one side to the other could be quite a production.
-Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Comedy</category>
-    <category lang="en">Entertainment</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/006-mr-pickle.jpg" />
-    <episode-num system="xmltv_ns">0.4.</episode-num>
-    <episode-num system="onscreen">S01E05</episode-num>
-  </programme>
-  <programme start="20261231030000 +0000" stop="20261231040000 +0000" channel="apple.bipbop.4x3">
-    <title lang="en">Old Bailey, Old Rules</title>
-    <sub-title lang="en">A Son of His Own</sub-title>
-    <desc lang="en">Nicholas designs a community building whose contractor becomes involved in a criminal case. His father has a brief in the case. One family conversation could put Horatio in a difficult position. For once, Nicholas might appreciate a question about his work before the advice begins.
+  <programme start="20270102091500 +0000" stop="20270102101500 +0000" channel="apple.bipbop.fmp4">
+    <title lang="en">Curtain Street</title>
+    <sub-title lang="en">House Lights</sub-title>
+    <desc lang="en">London, 1897. Sisters Ada and Flo Merriman inherit a music hall, forty performers and a mountain of debt. Ada would sell it tomorrow. Flo has already put her name on the posters. They’ve got until Saturday to fill six hundred seats and talk the pigeon act out of leaving.
 Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">Drama</category>
-    <category lang="en">Comedy</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/018-old-bailey-old-rules.jpg" />
-    <episode-num system="xmltv_ns">2.4.</episode-num>
-    <episode-num system="onscreen">S03E05</episode-num>
+    <category lang="en">Period Drama</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/034-curtain-street.jpg" />
+    <episode-num system="xmltv_ns">0.0.</episode-num>
+    <episode-num system="onscreen">S01E01</episode-num>
   </programme>
   <programme start="20261231040000 +0000" stop="20261231043000 +0000" channel="apple.bipbop.4x3">
     <title lang="en">Father Frank</title>
@@ -2719,19 +2697,27 @@ Fictional programme. This channel plays a test stream.</desc>
     <episode-num system="xmltv_ns">0.4.</episode-num>
     <episode-num system="onscreen">S01E05</episode-num>
   </programme>
-  <programme start="20261231013000 +0000" stop="20261231033000 +0000" channel="bbc.rd.testcard.hevc">
-    <title lang="en">Track Day Live</title>
-    <desc lang="en">Round nine of the season, with every lap.
+  <programme start="20270102083000 +0000" stop="20270102090000 +0000" channel="apple.bipbop.4x3">
+    <title lang="en">Mr. Pickle</title>
+    <sub-title lang="en">Rain on the Rehearsal</sub-title>
+    <desc lang="en">Determined to hide a leak from Mr Crump, Pickle builds a maze of buckets and channels. The drips keep coming. The hall is almost ready for rehearsal. Getting the performers from one side to the other could be quite a production.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Sport</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/sport-track.jpg" />
+    <category lang="en">Comedy</category>
+    <category lang="en">Entertainment</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/006-mr-pickle.jpg" />
+    <episode-num system="xmltv_ns">0.4.</episode-num>
+    <episode-num system="onscreen">S01E05</episode-num>
   </programme>
-  <programme start="20261231033000 +0000" stop="20261231040000 +0000" channel="bbc.rd.testcard.hevc">
-    <title lang="en">Motor Weekly</title>
-    <desc lang="en">Road tests, rebuilds and the week in motoring.
+  <programme start="20270102090000 +0000" stop="20270102100000 +0000" channel="apple.bipbop.4x3">
+    <title lang="en">Old Bailey, Old Rules</title>
+    <sub-title lang="en">The Temporary Clerk</sub-title>
+    <desc lang="en">Horatio has little time for a new clerk’s filing system. Then an appointment goes missing and a client’s case is at risk. The only person likely to know where to start looking is the very clerk whose instructions Pemberton has been so carefully ignoring.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Sport</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/sport-track.jpg" />
+    <category lang="en">Drama</category>
+    <category lang="en">Comedy</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/018-old-bailey-old-rules.jpg" />
+    <episode-num system="xmltv_ns">4.4.</episode-num>
+    <episode-num system="onscreen">S05E05</episode-num>
   </programme>
   <programme start="20261231040000 +0000" stop="20261231043000 +0000" channel="bbc.rd.testcard.hevc">
     <title lang="en">Motor Mayhem</title>
@@ -3266,34 +3252,41 @@ Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">Sport</category>
     <icon src="https://ads1230.github.io/rediffusiontests/art/stills/sport-track.jpg" />
   </programme>
-  <programme start="20261231020000 +0000" stop="20261231023000 +0000" channel="apple.bipbop.16x9">
-    <title lang="en">Headlines</title>
-    <desc lang="en">The latest news, sport and weather.
+  <programme start="20270102080000 +0000" stop="20270102083000 +0000" channel="bbc.rd.testcard.hevc">
+    <title lang="en">Motor Weekly</title>
+    <desc lang="en">Road tests, rebuilds and the week in motoring.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">News</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
+    <category lang="en">Sport</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/sport-track.jpg" />
   </programme>
-  <programme start="20261231023000 +0000" stop="20261231030000 +0000" channel="apple.bipbop.16x9">
-    <title lang="en">Business Live</title>
-    <desc lang="en">Markets, money and the companies making the news.
+  <programme start="20270102083000 +0000" stop="20270102090000 +0000" channel="bbc.rd.testcard.hevc">
+    <title lang="en">Motor Mayhem</title>
+    <sub-title lang="en">Mud, Sweat and Gears</sub-title>
+    <desc lang="en">Two cars face a mud bath with fragile cargo on board. One crew’s going for speed. The other would quite like its load to arrive in one piece. The workshops start with identical cars. To grab the first semi-final place, the crews have to keep an eye on the clock and a very close eye on the parcels.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">News</category>
-    <category lang="en">Business</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
+    <category lang="en">Motoring</category>
+    <category lang="en">Entertainment</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/022-motor-mayhem.jpg" />
+    <episode-num system="xmltv_ns">0.0.</episode-num>
+    <episode-num system="onscreen">S01E01</episode-num>
   </programme>
-  <programme start="20261231030000 +0000" stop="20261231033000 +0000" channel="apple.bipbop.16x9">
-    <title lang="en">Headlines</title>
-    <desc lang="en">The latest news, sport and weather.
+  <programme start="20270102090000 +0000" stop="20270102093000 +0000" channel="bbc.rd.testcard.hevc">
+    <title lang="en">Motor Mayhem</title>
+    <sub-title lang="en">The Smallest Delivery</sub-title>
+    <desc lang="en">Two city workshops have to adapt small cars for a delivery round with tight loading bays and a stop at every turn. The extra space that looks so useful in the workshop could cost a driver dear when it comes to turning around at the depot.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">News</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
+    <category lang="en">Motoring</category>
+    <category lang="en">Entertainment</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/022-motor-mayhem.jpg" />
+    <episode-num system="xmltv_ns">0.1.</episode-num>
+    <episode-num system="onscreen">S01E02</episode-num>
   </programme>
-  <programme start="20261231033000 +0000" stop="20261231040000 +0000" channel="apple.bipbop.16x9">
-    <title lang="en">The Briefing</title>
-    <desc lang="en">The day's main stories, explained.
+  <programme start="20270102093000 +0000" stop="20270102113000 +0000" channel="bbc.rd.testcard.hevc">
+    <title lang="en">Track Day Live</title>
+    <desc lang="en">Round nine of the season, with every lap.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">News</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
+    <category lang="en">Sport</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/sport-track.jpg" />
   </programme>
   <programme start="20261231040000 +0000" stop="20261231050000 +0000" channel="apple.bipbop.16x9">
     <title lang="en">Late Edition</title>
@@ -3933,36 +3926,26 @@ Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">News</category>
     <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
-  <programme start="20261231020000 +0000" stop="20261231023000 +0000" channel="mux.bbb">
-    <title lang="en">Temple Trek</title>
-    <sub-title lang="en">The Weight of Treasure</sub-title>
-    <desc lang="en">A balance puzzle asks players to compare oversized objects whose appearance does not indicate their weight. The biggest object could be the lightest. How many trips to the scales can the team afford if they want both jaguars?
+  <programme start="20270102080000 +0000" stop="20270102083000 +0000" channel="apple.bipbop.16x9">
+    <title lang="en">The Briefing</title>
+    <desc lang="en">The day's main stories, explained.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Children</category>
-    <category lang="en">Game Show</category>
-    <category lang="en">Adventure</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/004-temple-trek.jpg" />
-    <episode-num system="xmltv_ns">3.1.</episode-num>
-    <episode-num system="onscreen">S04E02</episode-num>
+    <category lang="en">News</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
-  <programme start="20261231023000 +0000" stop="20261231030000 +0000" channel="mux.bbb">
-    <title lang="en">My Family Is From Mars</title>
-    <sub-title lang="en">Parents’ Night Shift</sub-title>
-    <desc lang="en">Dot’s tired and nervous at a school event. Every time she tries to keep a straight face, she gets a different one. Pippa would love to keep the meeting short. How many different versions of Dot will she have beside her by the end of the evening?
+  <programme start="20270102083000 +0000" stop="20270102093000 +0000" channel="apple.bipbop.16x9">
+    <title lang="en">Late Edition</title>
+    <desc lang="en">Tomorrow's papers.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Children</category>
-    <category lang="en">Sitcom</category>
-    <category lang="en">Sci-Fi</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/003-my-family-is-from-mars.jpg" />
-    <episode-num system="xmltv_ns">3.1.</episode-num>
-    <episode-num system="onscreen">S04E02</episode-num>
+    <category lang="en">News</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
-  <programme start="20261231030000 +0000" stop="20261231040000 +0000" channel="mux.bbb">
-    <title lang="en">Big Buck Bunny</title>
-    <desc lang="en">A gentle giant of a rabbit turns the tables on three bullying rodents. Open movie by the Blender Foundation (CC BY 3.0), and what this channel really plays.</desc>
-    <category lang="en">Animation</category>
-    <category lang="en">Children</category>
-    <icon src="https://upload.wikimedia.org/wikipedia/commons/5/5f/BBB-Bunny.png" />
+  <programme start="20270102093000 +0000" stop="20270102100000 +0000" channel="apple.bipbop.16x9">
+    <title lang="en">The Briefing</title>
+    <desc lang="en">The day's main stories, explained.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">News</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
   <programme start="20261231040000 +0000" stop="20261231044500 +0000" channel="mux.bbb">
     <title lang="en">The Great Cardboard Regatta</title>
@@ -4902,14 +4885,41 @@ Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">Children</category>
     <icon src="https://upload.wikimedia.org/wikipedia/commons/5/5f/BBB-Bunny.png" />
   </programme>
-  <programme start="20261231011500 +0000" stop="20261231034500 +0000" channel="mux.tos">
-    <title lang="en">Midnight Stories</title>
-    <desc lang="en">Two crooks are paid to burn down an empty nightclub. Inside, a wedding party is in full swing. Three accounts of one disastrous night. Singer Ruby Valentine has sold tickets for a farewell performance at the very same club. The owner has a lot of promises to keep and only one club.
+  <programme start="20270102083000 +0000" stop="20270102091500 +0000" channel="mux.bbb">
+    <title lang="en">The Great Cardboard Regatta</title>
+    <sub-title lang="en">The Night Race</sub-title>
+    <desc lang="en">The lake is dark, the lanterns are lit and nobody can see the buoys. Every boat has to glow. The Singh sisters have wired up a jellyfish. The Marsdens have brought back the standard lamp. Somewhere between the two, a very quiet submarine is about to find the jetty.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Film</category>
-    <category lang="en">Crime</category>
+    <category lang="en">Children</category>
+    <category lang="en">Game Show</category>
+    <category lang="en">Family</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/031-the-great-cardboard-regatta.jpg" />
+    <episode-num system="xmltv_ns">1.4.</episode-num>
+    <episode-num system="onscreen">S02E05</episode-num>
+  </programme>
+  <programme start="20270102091500 +0000" stop="20270102094500 +0000" channel="mux.bbb">
+    <title lang="en">Payback Playground</title>
+    <sub-title lang="en">The Delivery Lift</sub-title>
+    <desc lang="en">A moving platform ferries parcels across the factory. The children have to fit as much as they can into a tiny space. Do the children send a few parcels at a time or wait for a full load? Only the deliveries that arrive can earn them points.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Children</category>
+    <category lang="en">Game Show</category>
     <category lang="en">Comedy</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/F010-midnight-stories.jpg" />
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/005-payback-playground.jpg" />
+    <episode-num system="xmltv_ns">5.4.</episode-num>
+    <episode-num system="onscreen">S06E05</episode-num>
+  </programme>
+  <programme start="20270102094500 +0000" stop="20270102101500 +0000" channel="mux.bbb">
+    <title lang="en">Bed, Breakfast and Dragon</title>
+    <sub-title lang="en">Room Thirteen</sub-title>
+    <desc lang="en">There’s no room thirteen. So who keeps ringing down for tea? Every time Mum takes up a tray, the corridor has got longer. Gordon remembers a guest who never checked out. He thinks she’s waiting for an apology. He’s fairly sure that he’s the one who owes it.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Children</category>
+    <category lang="en">Comedy</category>
+    <category lang="en">Fantasy</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/030-bed-breakfast-and-dragon.jpg" />
+    <episode-num system="xmltv_ns">1.4.</episode-num>
+    <episode-num system="onscreen">S02E05</episode-num>
   </programme>
   <programme start="20261231034500 +0000" stop="20261231053000 +0000" channel="mux.tos">
     <title lang="en">The Perfect Life</title>
@@ -5155,27 +5165,14 @@ Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">Comedy</category>
     <icon src="https://ads1230.github.io/rediffusiontests/art/stills/F003-three-cheers-and-a-goodbye.jpg" />
   </programme>
-  <programme start="20261231014500 +0000" stop="20261231024500 +0000" channel="bbc.rd.testcard.2">
-    <title lang="en">Hummingbird News</title>
-    <desc lang="en">News from home and around the world.
+  <programme start="20270102084500 +0000" stop="20270102104500 +0000" channel="mux.tos">
+    <title lang="en">Crooked Odds</title>
+    <desc lang="en">Four market traders buying bankrupt shop stock discover that rival criminals value its worthless delivery books more than the goods. Eddie Finch thinks they can sell the books and keep the goods. As the bids get bigger, the traders start to wonder just what’s written in those ledgers.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">News</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
-  </programme>
-  <programme start="20261231024500 +0000" stop="20261231030000 +0000" channel="bbc.rd.testcard.2">
-    <title lang="en">Hummingbird Weather</title>
-    <desc lang="en">The forecast for the day ahead.
-Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">News</category>
-    <category lang="en">Weather</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
-  </programme>
-  <programme start="20261231030000 +0000" stop="20261231040000 +0000" channel="bbc.rd.testcard.2">
-    <title lang="en">Hummingbird News</title>
-    <desc lang="en">News from home and around the world.
-Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">News</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
+    <category lang="en">Film</category>
+    <category lang="en">Crime</category>
+    <category lang="en">Comedy</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/F004-crooked-odds.jpg" />
   </programme>
   <programme start="20261231040000 +0000" stop="20261231041500 +0000" channel="bbc.rd.testcard.2">
     <title lang="en">Hummingbird Weather</title>
@@ -5807,36 +5804,28 @@ Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">News</category>
     <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
-  <programme start="20261231011500 +0000" stop="20261231021500 +0000" channel="bbc.rd.testcard.hevc.2">
-    <title lang="en">Ringside Classics</title>
-    <desc lang="en">Great bouts from the archive.
+  <programme start="20270102083000 +0000" stop="20270102084500 +0000" channel="bbc.rd.testcard.2">
+    <title lang="en">Hummingbird Weather</title>
+    <desc lang="en">The forecast for the day ahead.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Sport</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/sport-ring.jpg" />
+    <category lang="en">News</category>
+    <category lang="en">Weather</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
-  <programme start="20261231021500 +0000" stop="20261231030000 +0000" channel="bbc.rd.testcard.hevc.2">
-    <title lang="en">Metal Mayhem</title>
-    <sub-title lang="en">The Last Trophy</sub-title>
-    <desc lang="en">Eight finalists contest the last knockout championship, with seven bouts separating the opening parade from the final trophy. The pit crews have one last chance to get their machines back on the floor before Rafe and the teams say goodbye to the arena.
+  <programme start="20270102084500 +0000" stop="20270102094500 +0000" channel="bbc.rd.testcard.2">
+    <title lang="en">Hummingbird News</title>
+    <desc lang="en">News from home and around the world.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Entertainment</category>
-    <category lang="en">Game Show</category>
-    <category lang="en">Robotics</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/020-metal-mayhem.jpg" />
-    <episode-num system="xmltv_ns">9.5.</episode-num>
-    <episode-num system="onscreen">S10E06</episode-num>
+    <category lang="en">News</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
-  <programme start="20261231030000 +0000" stop="20261231034500 +0000" channel="bbc.rd.testcard.hevc.2">
-    <title lang="en">Metal Mayhem</title>
-    <sub-title lang="en">The Steering Lesson</sub-title>
-    <desc lang="en">Low-slung Pebble takes on towering Bellwether. Can the little wedge keep the big lifter pinned against the arena wall? Pool A opens the championship with a battle for space. Bellwether needs a clear run to line up a lift, and Pebble is in just the right place to spoil it.
+  <programme start="20270102094500 +0000" stop="20270102100000 +0000" channel="bbc.rd.testcard.2">
+    <title lang="en">Hummingbird Weather</title>
+    <desc lang="en">The forecast for the day ahead.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Entertainment</category>
-    <category lang="en">Game Show</category>
-    <category lang="en">Robotics</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/020-metal-mayhem.jpg" />
-    <episode-num system="xmltv_ns">0.0.</episode-num>
-    <episode-num system="onscreen">S01E01</episode-num>
+    <category lang="en">News</category>
+    <category lang="en">Weather</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/test-news.jpg" />
   </programme>
   <programme start="20261231034500 +0000" stop="20261231044500 +0000" channel="bbc.rd.testcard.hevc.2">
     <title lang="en">Ringside Classics</title>
@@ -6489,29 +6478,24 @@ Fictional programme. This channel plays a test stream.</desc>
     <episode-num system="xmltv_ns">7.0.</episode-num>
     <episode-num system="onscreen">S08E01</episode-num>
   </programme>
-  <programme start="20261231020000 +0000" stop="20261231030000 +0000" channel="unified.tos">
-    <title lang="en">Junkyard Genius</title>
-    <sub-title lang="en">The Delivery Championship</sub-title>
-    <desc lang="en">Two crews race for the championship on a course that puts their machines through sprints, awkward loading stops and a long run. It’s possible to steal a march on the straights. A slower machine that can keep running may still have a say in who takes the title.
+  <programme start="20270102081500 +0000" stop="20270102091500 +0000" channel="bbc.rd.testcard.hevc.2">
+    <title lang="en">Ringside Classics</title>
+    <desc lang="en">Great bouts from the archive.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Sport</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/sport-ring.jpg" />
+  </programme>
+  <programme start="20270102091500 +0000" stop="20270102100000 +0000" channel="bbc.rd.testcard.hevc.2">
+    <title lang="en">Metal Mayhem</title>
+    <sub-title lang="en">The Children Who Watched</sub-title>
+    <desc lang="en">Two Pool B captains face a driver they grew up watching. Their old favourite has brought a freshly rebuilt lifter. As fans they loved to see the machine get in close. As opponents they’ve built two quick robots for the express purpose of staying out of reach.
 Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">Entertainment</category>
     <category lang="en">Game Show</category>
-    <category lang="en">Engineering</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/019-junkyard-genius.jpg" />
-    <episode-num system="xmltv_ns">4.5.</episode-num>
-    <episode-num system="onscreen">S05E06</episode-num>
-  </programme>
-  <programme start="20261231030000 +0000" stop="20261231040000 +0000" channel="unified.tos">
-    <title lang="en">Buried Britain</title>
-    <sub-title lang="en">The Lost Mill</sub-title>
-    <desc lang="en">A foundation beside Cinder Brook could belong to a textile mill or a later pumping station. Both had good reason to be near water. The places where heavy machines once stood could help make sense of the channels. A trade directory might put a name to the business.
-Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Documentary</category>
-    <category lang="en">History</category>
-    <category lang="en">Archaeology</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/021-buried-britain.jpg" />
-    <episode-num system="xmltv_ns">5.0.</episode-num>
-    <episode-num system="onscreen">S06E01</episode-num>
+    <category lang="en">Robotics</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/020-metal-mayhem.jpg" />
+    <episode-num system="xmltv_ns">7.1.</episode-num>
+    <episode-num system="onscreen">S08E02</episode-num>
   </programme>
   <programme start="20261231040000 +0000" stop="20261231043000 +0000" channel="unified.tos">
     <title lang="en">When Giants Roamed</title>
@@ -7248,49 +7232,28 @@ Fictional programme. This channel plays a test stream.</desc>
     <episode-num system="xmltv_ns">8.3.</episode-num>
     <episode-num system="onscreen">S09E04</episode-num>
   </programme>
-  <programme start="20261231014500 +0000" stop="20261231024500 +0000" channel="mux.bbb.2">
-    <title lang="en">Big Buck Bunny</title>
-    <desc lang="en">A gentle giant of a rabbit turns the tables on three bullying rodents. Open movie by the Blender Foundation (CC BY 3.0), and what this channel really plays.</desc>
-    <category lang="en">Animation</category>
-    <category lang="en">Children</category>
-    <icon src="https://upload.wikimedia.org/wikipedia/commons/5/5f/BBB-Bunny.png" />
-  </programme>
-  <programme start="20261231024500 +0000" stop="20261231030000 +0000" channel="mux.bbb.2">
-    <title lang="en">The Borrowed Minute</title>
-    <sub-title lang="en">The Workshop Door</sub-title>
-    <desc lang="en">Grandad plans a short closure and Toby secretly advertises that he will keep the workshop running. How hard can it be? The jobs start piling up and the customers expect the work to get done. Even a boy with a magic stopwatch could do with a little more time.
+  <programme start="20270102083000 +0000" stop="20270102090000 +0000" channel="unified.tos">
+    <title lang="en">When Giants Roamed</title>
+    <sub-title lang="en">Feathers and Other Wings</sub-title>
+    <desc lang="en">Feathered dinosaurs shared their world with flying reptiles. A closer look at their bodies reveals very different routes into the air. What use is a feather to an animal that can’t fly? Reconstructions explore some possibilities and trace the family connection between dinosaurs and birds.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Children</category>
-    <category lang="en">Fantasy</category>
-    <category lang="en">Adventure</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/002-the-borrowed-minute.jpg" />
-    <episode-num system="xmltv_ns">2.5.</episode-num>
-    <episode-num system="onscreen">S03E06</episode-num>
+    <category lang="en">Documentary</category>
+    <category lang="en">Nature</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/013-when-giants-roamed.jpg" />
+    <episode-num system="xmltv_ns">0.3.</episode-num>
+    <episode-num system="onscreen">S01E04</episode-num>
   </programme>
-  <programme start="20261231030000 +0000" stop="20261231033000 +0000" channel="mux.bbb.2">
-    <title lang="en">The Wishing Button</title>
-    <sub-title lang="en">The Last Private Wish</sub-title>
-    <desc lang="en">Matilda and Beatrice return for the handover and disagree over preserving their old worktable. Whose table is it now? The sisters have years of memories tied up in that piece of furniture. The new owners need a place to sew, and someone offers Matilda a wish.
+  <programme start="20270102090000 +0000" stop="20270102100000 +0000" channel="unified.tos">
+    <title lang="en">Junkyard Genius</title>
+    <sub-title lang="en">An Unfamiliar Driver</sub-title>
+    <desc lang="en">The last heat comes with a new operator. Can someone learn to use a homemade handling machine in just a few minutes? Both crews have the same time to explain the controls. An ingenious shortcut could be a liability if the new driver can’t remember how it works.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Children</category>
-    <category lang="en">Family</category>
-    <category lang="en">Fantasy</category>
-    <category lang="en">Comedy</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/001-the-wishing-button.jpg" />
-    <episode-num system="xmltv_ns">6.4.</episode-num>
-    <episode-num system="onscreen">S07E05</episode-num>
-  </programme>
-  <programme start="20261231033000 +0000" stop="20261231034500 +0000" channel="mux.bbb.2">
-    <title lang="en">The Borrowed Minute</title>
-    <sub-title lang="en">The Locked Pavilion</sub-title>
-    <desc lang="en">Toby and Emily want to turn the old park pavilion into a youth club. A magic stopwatch won’t get them permission. Before Toby and Emily can even look inside, they need to persuade the caretaker that the neighbourhood wants to see the building back in use.
-Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Children</category>
-    <category lang="en">Fantasy</category>
-    <category lang="en">Adventure</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/002-the-borrowed-minute.jpg" />
-    <episode-num system="xmltv_ns">3.0.</episode-num>
-    <episode-num system="onscreen">S04E01</episode-num>
+    <category lang="en">Entertainment</category>
+    <category lang="en">Game Show</category>
+    <category lang="en">Engineering</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/019-junkyard-genius.jpg" />
+    <episode-num system="xmltv_ns">8.3.</episode-num>
+    <episode-num system="onscreen">S09E04</episode-num>
   </programme>
   <programme start="20261231034500 +0000" stop="20261231041500 +0000" channel="mux.bbb.2">
     <title lang="en">The Midnight Postbox</title>
@@ -8582,14 +8545,66 @@ Fictional programme. This channel plays a test stream.</desc>
     <episode-num system="xmltv_ns">4.2.</episode-num>
     <episode-num system="onscreen">S05E03</episode-num>
   </programme>
-  <programme start="20261231013000 +0000" stop="20261231034500 +0000" channel="mux.tos.2">
-    <title lang="en">Extinction Protocol</title>
-    <desc lang="en">A rescue robot arrives from the future with a warning for a civil engineer. Her flood defences will save wealthy districts at the expense of poorer ones. Rebecca Carter is about to demonstrate the system. As a storm closes in, her apprentice finds a whole community missing from the evacuation plan.
+  <programme start="20270102080000 +0000" stop="20270102081500 +0000" channel="mux.bbb.2">
+    <title lang="en">The Borrowed Minute</title>
+    <sub-title lang="en">The Locked Pavilion</sub-title>
+    <desc lang="en">Toby and Emily want to turn the old park pavilion into a youth club. A magic stopwatch won’t get them permission. Before Toby and Emily can even look inside, they need to persuade the caretaker that the neighbourhood wants to see the building back in use.
 Fictional programme. This channel plays a test stream.</desc>
-    <category lang="en">Film</category>
-    <category lang="en">Sci-Fi</category>
-    <category lang="en">Action</category>
-    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/F015-extinction-protocol.jpg" />
+    <category lang="en">Children</category>
+    <category lang="en">Fantasy</category>
+    <category lang="en">Adventure</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/002-the-borrowed-minute.jpg" />
+    <episode-num system="xmltv_ns">3.0.</episode-num>
+    <episode-num system="onscreen">S04E01</episode-num>
+  </programme>
+  <programme start="20270102081500 +0000" stop="20270102084500 +0000" channel="mux.bbb.2">
+    <title lang="en">The Midnight Postbox</title>
+    <sub-title lang="en">Half a Letter</sub-title>
+    <desc lang="en">Two neighbours who never speak have each been sent half of the same letter. Neither will admit it. Mrs Penny has the beginning and Mr Rudd has the end. Posy knows she isn’t allowed to read either. That won’t stop her arranging for both of them to be in one room.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Children</category>
+    <category lang="en">Family</category>
+    <category lang="en">Fantasy</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/029-the-midnight-postbox.jpg" />
+    <episode-num system="xmltv_ns">1.2.</episode-num>
+    <episode-num system="onscreen">S02E03</episode-num>
+  </programme>
+  <programme start="20270102084500 +0000" stop="20270102090000 +0000" channel="mux.bbb.2">
+    <title lang="en">The Borrowed Minute</title>
+    <sub-title lang="en">The Borrowed Bench</sub-title>
+    <desc lang="en">Poppy rearranges furniture during a pause to make a public meeting appear crowded. She’s a few chairs short. The pavilion campaign needs a good turnout. As the neighbours arrive, Poppy sees a problem with her plan to make the room look full.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Children</category>
+    <category lang="en">Fantasy</category>
+    <category lang="en">Adventure</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/002-the-borrowed-minute.jpg" />
+    <episode-num system="xmltv_ns">3.1.</episode-num>
+    <episode-num system="onscreen">S04E02</episode-num>
+  </programme>
+  <programme start="20270102090000 +0000" stop="20270102093000 +0000" channel="mux.bbb.2">
+    <title lang="en">The Wishing Button</title>
+    <sub-title lang="en">The Delivery Race</sub-title>
+    <desc lang="en">Rosie challenges a rival volunteer to finish collections fastest using magically tireless shoes. One customer has other ideas. It should only take a moment to drop off a mended coat, but the person waiting at the door has been looking forward to a proper chat.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Children</category>
+    <category lang="en">Family</category>
+    <category lang="en">Fantasy</category>
+    <category lang="en">Comedy</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/001-the-wishing-button.jpg" />
+    <episode-num system="xmltv_ns">4.3.</episode-num>
+    <episode-num system="onscreen">S05E04</episode-num>
+  </programme>
+  <programme start="20270102093000 +0000" stop="20270102100000 +0000" channel="mux.bbb.2">
+    <title lang="en">The Midnight Postbox</title>
+    <sub-title lang="en">Postcards From Tomorrow</sub-title>
+    <desc lang="en">Posy’s dad is away at sea and his postcards are arriving early. He hasn’t been to some of these places yet. The pictures show sunshine, palm trees and a storm he doesn’t know about. Posy would give anything to warn him. The last collection is at midnight sharp.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Children</category>
+    <category lang="en">Family</category>
+    <category lang="en">Fantasy</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/029-the-midnight-postbox.jpg" />
+    <episode-num system="xmltv_ns">1.3.</episode-num>
+    <episode-num system="onscreen">S02E04</episode-num>
   </programme>
   <programme start="20261231034500 +0000" stop="20261231044500 +0000" channel="mux.tos.2">
     <title lang="en">Tears of Steel</title>
@@ -8806,5 +8821,14 @@ Fictional programme. This channel plays a test stream.</desc>
     <category lang="en">Romance</category>
     <category lang="en">Period Drama</category>
     <icon src="https://ads1230.github.io/rediffusiontests/art/stills/F005-hearts-and-prudence.jpg" />
+  </programme>
+  <programme start="20270102090000 +0000" stop="20270102111500 +0000" channel="mux.tos.2">
+    <title lang="en">Primeval Island</title>
+    <desc lang="en">A storm cuts off an island sanctuary for prehistoric animals. The evacuation plan puts the cargo ahead of the people who look after it. Two visiting scientists have already seen the strain on the animals. With keepers trapped beyond a flooded road, an engineer must find a way to reach them before the ship leaves.
+Fictional programme. This channel plays a test stream.</desc>
+    <category lang="en">Film</category>
+    <category lang="en">Sci-Fi</category>
+    <category lang="en">Adventure</category>
+    <icon src="https://ads1230.github.io/rediffusiontests/art/stills/F013-primeval-island.jpg" />
   </programme>
 </tv>
