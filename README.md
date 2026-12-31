@@ -3,21 +3,23 @@
 Files a reviewer can paste into reDiffusion to see a populated guide and library and
 play something, without owning a tuner.
 
-- `review-channels.m3u` — nine live-style channels: Apple's public HLS example streams,
-  BBC R&D's public test card simulcast (AVC and HEVC), and two Blender Foundation open
-  movies from Mux's and Unified Streaming's public test CDNs. No broadcaster channels.
+- `review-channels.m3u` — thirteen invented channels (listed below). They share nine test
+  streams: Apple's public HLS examples, BBC R&D's public test card simulcast, and two
+  Blender Foundation open movies from Mux's and Unified Streaming's public test CDNs. No
+  real broadcaster's channels.
 - `review-epg.xml` — XMLTV for exactly those channels. None of this content has public
   listings, so the guide is filled with invented programmes: episode titles, numbers,
-  descriptions, genres and a picture each. The rows cover all seven of the app's genre
-  colours, and every invented listing ends by saying it is fictional.
-- `review-library.m3u` — the same 44 titles on demand, with posters, on ten shelves.
+  descriptions, genres and a picture each. Between them the channels cover every genre
+  colour the app draws except music, and every invented listing ends by saying it is
+  fictional.
+- `review-library.m3u` — the same 54 titles on demand, with posters, on ten shelves.
   Each one plays Big Buck Bunny or Tears of Steel. The app does not group a playlist's
   episodes into seasons, so a series is a single title.
-- `catalogue.json` — the 28 series (942 episodes and two specials) and 16 films behind
+- `catalogue.json` — the 38 series (1,044 episodes and two specials) and 16 films behind
   both files. Edit it, or `LINEUPS` in the generator, to change what is on.
 - `art/stills/` — 16:9 guide pictures with no lettering, because the app crops the middle
   out of them on iPhone and fades the left edge on Mac and Apple TV. `art/posters/` — 2:3
-  library posters. File names are the catalogue ids.
+  library posters. File names are the catalogue ids. `art/channels/` — channel logos.
 - `build_review_assets.py` — regenerates the three playlist and guide files. Before
   writing, it plays each stream end to end (master, variant, a segment) and drops any that
   fail, because a master playlist can keep answering for months after a stream dies. The
@@ -26,6 +28,28 @@ play something, without owning a tuner.
   ```sh
   python3 build_review_assets.py --out /var/www/review
   ```
+
+## Channels
+
+| No. | Channel | Category | What's on | `tvg-id` |
+| --- | --- | --- | --- | --- |
+| 1 | Beaver One | Entertainment | Drama: The Quiet Carriage, The Chrononaut, The Doctor's Daughter | `apple.bipbop` |
+| 2 | Beaver Two | Documentaries & Factual | The Living Ocean, Buried Britain, The Breaking of a Nation | `bbc.rd.testcard` |
+| 3 | Emerald Entertainment | Entertainment | Drama: Slack Water, Lantern Quay, Whitmore QC | `apple.bipbop.fmp4` |
+| 4 | Spark | Entertainment | Father Frank, The Labyrinth of Legends, Turnkey | `apple.bipbop.4x3` |
+| 5 | Platinum Sports | Sports | Track Day Live, Motor Weekly, Motor Mayhem | `bbc.rd.testcard.hevc` |
+| 6 | News 24 | News | The Briefing, Headlines, Business Live, Late Edition | `apple.bipbop.16x9` |
+| 7 | Splat! | Kids | Bed, Breakfast and Dragon, Payback Playground, Big Buck Bunny | `mux.bbb` |
+| 8 | Popcorn Films | Movies | Tears of Steel, comedy and romance films | `mux.tos` |
+| 9 | Hummingbird News | News | News bulletins and the weather | `bbc.rd.testcard.2` |
+| 10 | Platinum Sports 2 | Sports | Metal Mayhem, Ringside Classics | `bbc.rd.testcard.hevc.2` |
+| 21 | Explore | Documentaries & Factual | Buried Britain, When Giants Roamed, Junkyard Genius | `unified.tos` |
+| 22 | Jellybox | Kids | The Wishing Button, The Midnight Postbox, Big Buck Bunny | `mux.bbb.2` |
+| 23 | Big Screen 1 | Movies | Drama and science fiction films, Tears of Steel | `mux.tos.2` |
+
+To rename or renumber a channel, change it in `CHANNELS` and leave its id alone: devices
+store guide matches and favourites by id. The number goes into both files (`tvg-chno` and
+`<lcn>`); the app reads `<lcn>`, although it is not part of the XMLTV DTD.
 
 ## Hosted copy
 
@@ -55,4 +79,5 @@ survive, which fails the Actions job.
 
 Big Buck Bunny: (c) copyright Blender Foundation | www.bigbuckbunny.org. Tears of Steel:
 (CC) Blender Foundation | mango.blender.org. Both CC BY 3.0. The series and films in
-`catalogue.json` are invented.
+`catalogue.json` are invented. The pictures for series 029 to 038, the sport and news
+pictures and the channel logos were drawn in code for this guide.

@@ -55,6 +55,26 @@ https://test-streams.mux.dev/tos_ismc/main.m3u8
 https://test-streams.mux.dev/tos_ismc/main.m3u8
 #EXTINF:734 tvg-id="028-the-chrononaut" tvg-name="The Chrononaut" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/028-the-chrononaut.jpg" group-title="Family Series [EN]",The Chrononaut
 https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="029-the-midnight-postbox" tvg-name="The Midnight Postbox" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/029-the-midnight-postbox.jpg" group-title="Family Series [EN]",The Midnight Postbox
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="030-bed-breakfast-and-dragon" tvg-name="Bed, Breakfast and Dragon" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/030-bed-breakfast-and-dragon.jpg" group-title="Family Series [EN]",Bed, Breakfast and Dragon
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="031-the-great-cardboard-regatta" tvg-name="The Great Cardboard Regatta" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/031-the-great-cardboard-regatta.jpg" group-title="Family Series [EN]",The Great Cardboard Regatta
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="032-the-ascent-of-miss-fairweather" tvg-name="The Ascent of Miss Fairweather" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/032-the-ascent-of-miss-fairweather.jpg" group-title="Period Drama Series [EN]",The Ascent of Miss Fairweather
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="033-lantern-quay" tvg-name="Lantern Quay" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/033-lantern-quay.jpg" group-title="Period Drama Series [EN]",Lantern Quay
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="034-curtain-street" tvg-name="Curtain Street" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/034-curtain-street.jpg" group-title="Period Drama Series [EN]",Curtain Street
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="035-slack-water" tvg-name="Slack Water" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/035-slack-water.jpg" group-title="Crime Series [EN]",Slack Water
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="036-the-quiet-carriage" tvg-name="The Quiet Carriage" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/036-the-quiet-carriage.jpg" group-title="Crime Series [EN]",The Quiet Carriage
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="037-turnkey" tvg-name="Turnkey" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/037-turnkey.jpg" group-title="Crime Series [EN]",Turnkey
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="038-highly-commended" tvg-name="Highly Commended" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/038-highly-commended.jpg" group-title="Crime Series [EN]",Highly Commended
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
 #EXTINF:635 tvg-id="F001-cold-turkey" tvg-name="Cold Turkey" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F001-cold-turkey.jpg" group-title="Drama Movies [EN]",Cold Turkey
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
 #EXTINF:635 tvg-id="F002-bare-necessities" tvg-name="Bare Necessities" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F002-bare-necessities.jpg" group-title="Comedy Movies [EN]",Bare Necessities
