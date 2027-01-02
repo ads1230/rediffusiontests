@@ -391,8 +391,25 @@ def catalogue_programmes(tvg_id, lineup, catalogue, days, art_url):
         start = stop
 
 
+def library_entries(show):
+    """(tvg-id, name) for each playlist entry of a title: one for a film, one per episode for a
+    series. The app groups "Show S01E02 - Title" entries into a single series with seasons.
+    Episodes without a number (feature-length specials) follow the last season."""
+    episodes = show.get("episodes") or []
+    if not episodes:
+        return [(show["id"], show["title"])]
+    numbered = [(e["season"], e["episode"], e) for e in episodes if "season" in e]
+    after = max((season for season, _, _ in numbered), default=0) + 1
+    numbered += [(after, n, e) for n, e in enumerate((e for e in episodes if "season" not in e), 1)]
+    entries = []
+    for season, number, episode in numbered:
+        code = f"S{season:02d}E{number:02d}"
+        entries.append((f'{show["id"]}-{code.lower()}', f'{show["title"]} {code} - {episode["title"]}'))
+    return entries
+
+
 def library_lines(catalogue, playable, art_url):
-    """One on-demand entry per catalogue title, or none when no VOD stream answers."""
+    """The on-demand entries for every catalogue title, or none when no VOD stream answers."""
     lines = []
     for show in catalogue.values():
         light = LIGHT_CATEGORIES & set(show["categories"])
@@ -401,9 +418,11 @@ def library_lines(catalogue, playable, art_url):
         if stream is None:
             return []
         url, seconds = stream
-        lines.append(f'#EXTINF:{seconds} tvg-id="{show["id"]}" tvg-name="{show["title"]}" '
-                     f'tvg-logo="{art_url}posters/{show["id"]}.jpg" group-title="{show["shelf"]} [EN]",{show["title"]}')
-        lines.append(url)
+        for tvg_id, name in library_entries(show):
+            quoted = name.replace('"', "'")
+            lines.append(f'#EXTINF:{seconds} tvg-id="{tvg_id}" tvg-name="{quoted}" '
+                         f'tvg-logo="{art_url}posters/{show["id"]}.jpg" group-title="{show["shelf"]} [EN]",{name}')
+            lines.append(url)
     return lines
 
 

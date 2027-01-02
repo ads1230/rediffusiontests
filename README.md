@@ -66,6 +66,22 @@ elsewhere, upload `art/` too and pass its address as `--art-url`.
 A GitHub Actions workflow (`.github/workflows/refresh-epg.yml`) rebuilds the files every
 day and commits them when they change.
 
+## Library: series, logos and descriptions
+
+`review-library.m3u` lists each series one entry per episode ("Show S01E02 - Title"); the app
+groups them into one series with seasons. Films are one entry each.
+
+`catalogue/` is a static stand-in for the Media Catalogue. With the app's catalogue address
+set to `https://ads1230.github.io/rediffusiontests/catalogue`, every title shows its own
+title logo (`art/logos`), banner (`art/stills`), poster and description, and episodes show
+their titles and descriptions. Rebuild it with `python3 build_library_catalogue.py` after
+`catalogue.json`, `library_descriptions.json` (the series descriptions) or `art/` change.
+
+The app prints the title on its poster cards, so the 44 lettered posters have a plain cut in
+`art/posters-plain`, taken from the wide still (`swiftc plain_posters.swift`, then
+`./plain_posters art/stills art/posters-plain poster_crops.json`; the numbers in
+`poster_crops.json` say where across the still to cut). The playlist keeps the lettered ones.
+
 ## Refreshing after stream changes
 
 Test CDNs retire paths occasionally. The generator's own check reports
