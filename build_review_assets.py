@@ -418,10 +418,13 @@ def library_lines(catalogue, playable, art_url):
         if stream is None:
             return []
         url, seconds = stream
+        # The app prints the title on its cards, so a lettered poster gives way to its plain cut.
+        plain = os.path.exists(os.path.join(os.path.dirname(CATALOGUE), "art", "posters-plain", show["id"] + ".jpg"))
+        folder = "posters-plain" if plain else "posters"
         for tvg_id, name in library_entries(show):
             quoted = name.replace('"', "'")
             lines.append(f'#EXTINF:{seconds} tvg-id="{tvg_id}" tvg-name="{quoted}" '
-                         f'tvg-logo="{art_url}posters/{show["id"]}.jpg" group-title="{show["shelf"]} [EN]",{name}')
+                         f'tvg-logo="{art_url}{folder}/{show["id"]}.jpg" group-title="{show["shelf"]} [EN]",{name}')
             lines.append(url)
     return lines
 

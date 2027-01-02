@@ -80,7 +80,8 @@ their titles and descriptions. Rebuild it with `python3 build_library_catalogue.
 The app prints the title on its poster cards, so the 44 lettered posters have a plain cut in
 `art/posters-plain`, taken from the wide still (`swiftc plain_posters.swift`, then
 `./plain_posters art/stills art/posters-plain poster_crops.json`; the numbers in
-`poster_crops.json` say where across the still to cut). The playlist keeps the lettered ones.
+`poster_crops.json` say where across the still to cut). The playlist and the catalogue both
+use the plain cut where there is one.
 
 ## Refreshing after stream changes
 
