@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE tv SYSTEM "xmltv.dtd">
-<tv date="20270102151536 +0000" generator-info-name="reDiffusion review assets" source-info-name="Fictional TV and film catalogue">
+<tv date="20270102152723 +0000" generator-info-name="reDiffusion review assets" source-info-name="Fictional TV and film catalogue">
   <channel id="apple.bipbop">
     <display-name lang="en">Beaver One</display-name>
     <icon src="https://ads1230.github.io/rediffusiontests/art/channels/beaver-one.png" />
