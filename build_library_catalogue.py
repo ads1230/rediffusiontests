@@ -4,7 +4,8 @@ its own posters, banners, title logos and descriptions in reDiffusion.
     python3 build_library_catalogue.py            (run in this folder after catalogue.json or art/ changes)
 
 Point the app at it with its catalogue address (defaults key mediaCatalogueBaseURL):
-    https://ads1230.github.io/rediffusiontests/catalogue
+    https://ads1230.github.io/rediffusiontests/catalogue        (iPhone, iPad, Mac)
+    https://ads1230.github.io/rediffusiontests/catalogue-tv     (Apple TV: lettered posters)
 Series descriptions come from library_descriptions.json; film descriptions from catalogue.json.
 Lettered posters get a plain cut from the wide still (plain_posters.swift + poster_crops.json),
 because the app prints the title on its cards itself."""
@@ -27,7 +28,7 @@ def short(t):
 def dump(path,obj):
     os.makedirs(os.path.dirname(path),exist_ok=True)
     json.dump(obj,open(path,'w',encoding='utf-8'),ensure_ascii=False)
-def catalogue(src,out,art):
+def catalogue(src,out,art,lettered=False):
     prem=json.load(open(os.path.join(here,'library_descriptions.json'),encoding='utf-8'))
     results=[]; films=shows=0
     for i,x in enumerate(load(src)):
@@ -35,7 +36,7 @@ def catalogue(src,out,art):
         desc=x.get('summary') or prem[x['id'].split('-')[0]]
         # lettered posters have a plain cut (art/posters-plain): the app prints the title on cards itself
         plain=os.path.exists(os.path.join(src,'art','posters-plain',x['id']+'.jpg'))
-        poster=f"{art}{'posters-plain' if plain else 'posters'}/{x['id']}.jpg"; still=f"{art}stills/{x['id']}.jpg"
+        poster=f"{art}{'posters-plain' if plain and not lettered else 'posters'}/{x['id']}.jpg"; still=f"{art}stills/{x['id']}.jpg"
         body={'id':mid,'poster':poster,'backdrop':still,'logo':f"{art}logos/{x['id']}.png",'runtime':x['minutes'],
               'description':desc,'description_short':short(desc),'description_source':'review',
               'genres':[c for c in x['categories'] if c!='Film'][:3]}
@@ -58,4 +59,7 @@ def catalogue(src,out,art):
     dump(out+'/api/health',{'success':True,'hydration':{'movies':{'complete':films},'tv_shows':{'complete':shows}}})
     print(films,'films',shows,'series')
 if __name__=='__main__':
-    catalogue(here,os.path.join(here,'catalogue'),sys.argv[1] if len(sys.argv)>1 else ART_URL)
+    art=sys.argv[1] if len(sys.argv)>1 else ART_URL
+    catalogue(here,os.path.join(here,'catalogue'),art)
+    # Apple TV cards carry no name: its copy keeps the lettered posters
+    catalogue(here,os.path.join(here,'catalogue-tv'),art,lettered=True)

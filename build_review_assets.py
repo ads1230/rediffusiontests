@@ -408,7 +408,7 @@ def library_entries(show):
     return entries
 
 
-def library_lines(catalogue, playable, art_url):
+def library_lines(catalogue, playable, art_url, lettered=False):
     """The on-demand entries for every catalogue title, or none when no VOD stream answers."""
     lines = []
     for show in catalogue.values():
@@ -420,7 +420,8 @@ def library_lines(catalogue, playable, art_url):
         url, seconds = stream
         # The app prints the title on its cards, so a lettered poster gives way to its plain cut.
         plain = os.path.exists(os.path.join(os.path.dirname(CATALOGUE), "art", "posters-plain", show["id"] + ".jpg"))
-        folder = "posters-plain" if plain else "posters"
+        # Apple TV cards carry no name, so its playlist (lettered=True) keeps the lettered posters.
+        folder = "posters-plain" if plain and not lettered else "posters"
         for tvg_id, name in library_entries(show):
             quoted = name.replace('"', "'")
             lines.append(f'#EXTINF:{seconds} tvg-id="{tvg_id}" tvg-name="{quoted}" '
@@ -511,6 +512,9 @@ def main():
     if library:
         with open(os.path.join(args.out, "review-library.m3u"), "w", encoding="utf-8") as f:
             f.write("\n".join(["#EXTM3U"] + library) + "\n")
+        lettered = library_lines(catalogue, {channel[3] for channel in published}, args.art_url, lettered=True)
+        with open(os.path.join(args.out, "review-library-tv.m3u"), "w", encoding="utf-8") as f:
+            f.write("\n".join(["#EXTM3U"] + lettered) + "\n")
         report.append(f"review-library.m3u: {len(library) // 2} titles")
     else:
         report.append("review-library.m3u: NOT rewritten, no VOD stream answered")

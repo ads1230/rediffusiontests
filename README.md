@@ -58,6 +58,7 @@ This repository is the hosted copy. The files are served over HTTPS at:
 - Playlist: https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-channels.m3u
 - Guide: https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-epg.xml
 - Library: https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-library.m3u
+- Library on Apple TV: https://raw.githubusercontent.com/ads1230/rediffusiontests/main/review-library-tv.m3u
 
 The pictures come from GitHub Pages (https://ads1230.github.io/rediffusiontests/art/),
 because raw.githubusercontent.com rate-limits hot-linked images. To host everything
@@ -82,6 +83,10 @@ The app prints the title on its poster cards, so the 44 lettered posters have a 
 `./plain_posters art/stills art/posters-plain poster_crops.json`; the numbers in
 `poster_crops.json` say where across the still to cut). The playlist and the catalogue both
 use the plain cut where there is one.
+
+Apple TV cards carry no name, so Apple TV has its own pair that keeps the lettered posters:
+`review-library-tv.m3u` and `catalogue-tv/`
+(`https://ads1230.github.io/rediffusiontests/catalogue-tv`).
 
 ## Refreshing after stream changes
 
