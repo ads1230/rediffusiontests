@@ -5,9 +5,9 @@ Streams are Apple's public HLS examples, BBC R&D's public test card simulcast
 and Blender Foundation open movies (CC BY 3.0) from their publishers' test
 CDNs — no broadcaster channels, nothing copyrighted beyond the open licences
 (policy 2026-11-06). They are presented as thirteen invented channels, and the
-guide is filled from catalogue.json: 38 invented series and 16 invented films,
+guide is filled from catalogue.json: 54 invented series and 36 invented films,
 each with its own artwork in art/.
-review-library.m3u offers the same 54 titles on demand.
+review-library.m3u offers the same 90 titles on demand.
 The epg.pw path stays in the code for any channel given an (epg country, epg
 channel id) source.
 
@@ -117,7 +117,7 @@ FICTION_NOTE = "Fictional programme. This channel plays a test stream."
 # The catalogue has no news and little sport, so those channels use the sample programme
 # names the app's Up Next widget already shows for them. The channels on the open-movie
 # streams list the film that really plays. Between them they show every genre colour the
-# app draws except music.
+# app draws.
 CATALOGUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue.json")
 
 
@@ -145,19 +145,22 @@ TOS = ("Tears of Steel", 60, ["Sci-Fi", "Movie"],
        "Years after a break-up on a bridge, a crew in Amsterdam restages it to stop a robot uprising. "
        "Open movie by the Blender Foundation (CC BY 3.0), and what this channel really plays.", TOS_STILL)
 LINEUPS = {
-    "Beaver One": ["011", "036", "025", "028", "038", "016", "032", "010", "011"],
-    "Beaver Two": ["012", "021+66", "014", "012", "021+66"],
-    "Emerald Entertainment": ["024", "035", "033", "015", "026", "009", "034", "023", "027", "017"],
-    "Spark": ["007", "008", "037", "006", "018", "008"],
+    "Beaver One": ["011", "042", "036", "049", "025", "028", "044", "038", "016", "045", "032", "010"],
+    "Beaver Two": ["012", "050", "021+66", "054", "014"],
+    "Emerald Entertainment": ["024", "035", "046", "033", "015", "040", "026", "009", "048", "034", "023", "037",
+                              "027", "017"],
+    "Spark": ["007", "039", "008", "047", "041", "018", "043", "006", "019"],
     "Platinum Sports": [TRACK_DAY, MOTOR_WEEKLY, "022", "022"],
     "News 24": [BRIEFING, HEADLINES, BUSINESS, HEADLINES, BRIEFING, LATE_EDITION],
     "Splat!": [BBB, "031", "005", "030", "004", "003"],
-    "Popcorn Films": [TOS, "F002", "F003", "F004", "F007", "F008", "F010", "F016"],
+    "Popcorn Films": [TOS, "F022", "F027", "F004", "F028", "F023", "F008", "F026", "F005", "F016", "F029", "F024",
+                      "F003", "F010", "F030", "F002", "F006", "F025", "F007"],
     "Hummingbird News": [HUMMINGBIRD, HUMMINGBIRD_WEATHER],
     "Platinum Sports 2": ["020", RINGSIDE, "020"],
-    "Explore": ["021", "013", "019"],
+    "Explore": ["021", "053", "013", "052", "051", "053"],
     "Jellybox": ["001", "002", "029", "002", "001", "029", BBB, "002"],
-    "Big Screen 1": ["F013", "F012", "F014", "F001", "F015", TOS[:4] + (TOS_STILL_2,), "F011", "F006", "F009", "F005"],
+    "Big Screen 1": ["F013", "F012", "F031", "F017", "F014", "F001", "F034", "F020", TOS[:4] + (TOS_STILL_2,), "F018",
+                     "F032", "F011", "F035", "F021", "F015", "F019", "F033", "F009", "F036"],
 }
 # Slots are counted from this fixed moment, so what airs when depends only on the
 # line-up and the clock: tomorrow's rebuild agrees with the guide already on a device.

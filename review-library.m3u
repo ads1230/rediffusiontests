@@ -75,6 +75,38 @@ https://test-streams.mux.dev/tos_ismc/main.m3u8
 https://test-streams.mux.dev/tos_ismc/main.m3u8
 #EXTINF:635 tvg-id="038-highly-commended" tvg-name="Highly Commended" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/038-highly-commended.jpg" group-title="Crime Series [EN]",Highly Commended
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="039-apologies-for-absence" tvg-name="Apologies for Absence" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/039-apologies-for-absence.jpg" group-title="Comedy Series [EN]",Apologies for Absence
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="040-mind-the-windmill" tvg-name="Mind the Windmill" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/040-mind-the-windmill.jpg" group-title="Comedy Series [EN]",Mind the Windmill
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="041-carousel-three" tvg-name="Carousel Three" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/041-carousel-three.jpg" group-title="Comedy Series [EN]",Carousel Three
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="042-four-minutes-away" tvg-name="Four Minutes Away" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/042-four-minutes-away.jpg" group-title="Comedy Series [EN]",Four Minutes Away
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="043-please-do-not-touch" tvg-name="Please Do Not Touch" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/043-please-do-not-touch.jpg" group-title="Comedy Series [EN]",Please Do Not Touch
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="044-scattered-showers" tvg-name="Scattered Showers" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/044-scattered-showers.jpg" group-title="Comedy Series [EN]",Scattered Showers
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="045-one-night-band" tvg-name="One Night Band" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/045-one-night-band.jpg" group-title="Entertainment Series [EN]",One Night Band
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="046-a-question-of-gravity" tvg-name="A Question of Gravity" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/046-a-question-of-gravity.jpg" group-title="Entertainment Series [EN]",A Question of Gravity
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="047-the-big-topple" tvg-name="The Big Topple" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/047-the-big-topple.jpg" group-title="Entertainment Series [EN]",The Big Topple
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="048-tiers-before-bedtime" tvg-name="Tiers Before Bedtime" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/048-tiers-before-bedtime.jpg" group-title="Entertainment Series [EN]",Tiers Before Bedtime
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="049-count-to-a-hundred" tvg-name="Count to a Hundred" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/049-count-to-a-hundred.jpg" group-title="Entertainment Series [EN]",Count to a Hundred
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="050-life-in-thin-air" tvg-name="Life in Thin Air" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/050-life-in-thin-air.jpg" group-title="Documentary Series [EN]",Life in Thin Air
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="051-six-months-of-night" tvg-name="Six Months of Night" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/051-six-months-of-night.jpg" group-title="Documentary Series [EN]",Six Months of Night
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="052-eight-worlds" tvg-name="Eight Worlds" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/052-eight-worlds.jpg" group-title="Documentary Series [EN]",Eight Worlds
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="053-where-the-land-runs-out" tvg-name="Where the Land Runs Out" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/053-where-the-land-runs-out.jpg" group-title="Documentary Series [EN]",Where the Land Runs Out
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="054-brass-steam-and-bright-ideas" tvg-name="Brass, Steam and Bright Ideas" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/054-brass-steam-and-bright-ideas.jpg" group-title="Documentary Series [EN]",Brass, Steam and Bright Ideas
+https://test-streams.mux.dev/tos_ismc/main.m3u8
 #EXTINF:635 tvg-id="F001-cold-turkey" tvg-name="Cold Turkey" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F001-cold-turkey.jpg" group-title="Drama Movies [EN]",Cold Turkey
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
 #EXTINF:635 tvg-id="F002-bare-necessities" tvg-name="Bare Necessities" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F002-bare-necessities.jpg" group-title="Comedy Movies [EN]",Bare Necessities
@@ -107,3 +139,43 @@ https://test-streams.mux.dev/tos_ismc/main.m3u8
 https://test-streams.mux.dev/tos_ismc/main.m3u8
 #EXTINF:635 tvg-id="F016-the-perfect-life" tvg-name="The Perfect Life" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F016-the-perfect-life.jpg" group-title="Comedy Movies [EN]",The Perfect Life
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F017-the-last-boat-to-skerrow" tvg-name="The Last Boat to Skerrow" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F017-the-last-boat-to-skerrow.jpg" group-title="Drama Movies [EN]",The Last Boat to Skerrow
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F018-fourteen-floors" tvg-name="Fourteen Floors" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F018-fourteen-floors.jpg" group-title="Drama Movies [EN]",Fourteen Floors
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F019-the-tuesday-swimmers" tvg-name="The Tuesday Swimmers" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F019-the-tuesday-swimmers.jpg" group-title="Drama Movies [EN]",The Tuesday Swimmers
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F020-black-to-move" tvg-name="Black to Move" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F020-black-to-move.jpg" group-title="Drama Movies [EN]",Black to Move
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F021-a-map-of-small-places" tvg-name="A Map of Small Places" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F021-a-map-of-small-places.jpg" group-title="Drama Movies [EN]",A Map of Small Places
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F022-ewe-turn" tvg-name="Ewe Turn" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F022-ewe-turn.jpg" group-title="Comedy Movies [EN]",Ewe Turn
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F023-the-bouncy-castle-job" tvg-name="The Bouncy Castle Job" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F023-the-bouncy-castle-job.jpg" group-title="Comedy Movies [EN]",The Bouncy Castle Job
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F024-all-quiet-on-the-front-lawn" tvg-name="All Quiet on the Front Lawn" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F024-all-quiet-on-the-front-lawn.jpg" group-title="Comedy Movies [EN]",All Quiet on the Front Lawn
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F025-high-cone" tvg-name="High Cone" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F025-high-cone.jpg" group-title="Comedy Movies [EN]",High Cone
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F026-haunted-with-sea-views" tvg-name="Haunted, With Sea Views" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F026-haunted-with-sea-views.jpg" group-title="Comedy Movies [EN]",Haunted, With Sea Views
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:635 tvg-id="F027-four-miles-an-hour" tvg-name="Four Miles an Hour" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F027-four-miles-an-hour.jpg" group-title="Romance Movies [EN]",Four Miles an Hour
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F028-last-dance-at-the-aurora" tvg-name="Last Dance at the Aurora" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F028-last-dance-at-the-aurora.jpg" group-title="Romance Movies [EN]",Last Dance at the Aurora
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F029-somebody-elses-umbrella" tvg-name="Somebody Else’s Umbrella" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F029-somebody-elses-umbrella.jpg" group-title="Romance Movies [EN]",Somebody Else’s Umbrella
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F030-candles-on-the-roof" tvg-name="Candles on the Roof" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F030-candles-on-the-roof.jpg" group-title="Romance Movies [EN]",Candles on the Roof
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F031-the-moon-gardener" tvg-name="The Moon Gardener" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F031-the-moon-gardener.jpg" group-title="Science Fiction Movies [EN]",The Moon Gardener
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F032-nine-hundred-fathoms-down" tvg-name="Nine Hundred Fathoms Down" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F032-nine-hundred-fathoms-down.jpg" group-title="Science Fiction Movies [EN]",Nine Hundred Fathoms Down
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:635 tvg-id="F033-tomorrow-slightly-used" tvg-name="Tomorrow, Slightly Used" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F033-tomorrow-slightly-used.jpg" group-title="Science Fiction Movies [EN]",Tomorrow, Slightly Used
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:734 tvg-id="F034-the-halfway-generation" tvg-name="The Halfway Generation" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F034-the-halfway-generation.jpg" group-title="Science Fiction Movies [EN]",The Halfway Generation
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F035-keeper-seven" tvg-name="Keeper Seven" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F035-keeper-seven.jpg" group-title="Science Fiction Movies [EN]",Keeper Seven
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:734 tvg-id="F036-the-signal-at-hollow-down" tvg-name="The Signal at Hollow Down" tvg-logo="https://ads1230.github.io/rediffusiontests/art/posters/F036-the-signal-at-hollow-down.jpg" group-title="Science Fiction Movies [EN]",The Signal at Hollow Down
+https://test-streams.mux.dev/tos_ismc/main.m3u8
