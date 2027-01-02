@@ -81,4 +81,5 @@ Big Buck Bunny: (c) copyright Blender Foundation | www.bigbuckbunny.org. Tears o
 (CC) Blender Foundation | mango.blender.org. Both CC BY 3.0. The series and films in
 `catalogue.json` are invented. The pictures for series 029 to 054 and films
 F017 to F036, the sport and news pictures and the channel logos were drawn in code for
-this guide.
+this guide. The logos for series 029 to 054 and films F017 to F036 were too, in typefaces
+under the SIL Open Font and Apache licences. The other 44 logos were supplied.
