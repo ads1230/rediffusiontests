@@ -18,8 +18,8 @@ play something, without owning a tuner.
   both files. Edit it, or `LINEUPS` in the generator, to change what is on.
 - `art/stills/` — 16:9 guide pictures with no lettering, because the app crops the middle
   out of them on iPhone and fades the left edge on Mac and Apple TV. `art/posters/` — 2:3
-  library posters. `art/logos/` — programme logos on transparent backgrounds, drawn for
-  dark screens. File names are the catalogue ids. `art/channels/` — channel logos.
+  library posters. `art/logos/` — programme logos on transparent backgrounds.
+  File names are the catalogue ids. `art/channels/` — channel logos.
 - `build_review_assets.py` — regenerates the three playlist and guide files. Before
   writing, it plays each stream end to end (master, variant, a segment) and drops any that
   fail, because a master playlist can keep answering for months after a stream dies. The
